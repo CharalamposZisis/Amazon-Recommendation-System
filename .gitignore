@@ -231,3 +231,4 @@ data/amazon_reviews/*.parquet.tmp
 results/**/predictions_*.parquet
 *.pt
 results/*_smoke/
+results/**/adapter/

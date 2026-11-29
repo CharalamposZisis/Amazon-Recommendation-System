@@ -154,25 +154,21 @@ def fit_offsets(logp, gold_labels, rounds=3, grid=np.arange(-4, 4.01, 0.25)):
     return b, best
 
 
-def run(cfg, max_queries=None):
-    import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-
-    torch.manual_seed(cfg["seed"])
-    name = cfg["name"] + ("_smoke" if max_queries else "")
-    out_dir = ROOT / "results" / name
-    out_dir.mkdir(parents=True, exist_ok=True)
-    splits = load_splits(cfg["data_dir"], ["train", "val", "test"])
-
+def load_eval_sets(cfg, splits, max_queries=None):
+    """Τα σταθερά υποσύνολα val/test (src/subsets.py) και το tag τους (π.χ. q500)."""
     eval_sets, tags = {}, {}
     for split in ["val", "test"]:
         sub = load_subset(cfg[f"{split}_subset"])
         qids = sub["query_ids"][:max_queries] if max_queries else sub["query_ids"]
         df = splits[split]
         eval_sets[split] = df[df["query_id"].isin(set(qids))].reset_index(drop=True)
-        tags[split] = cfg[f"{split}_subset"].split("_")[-1].removesuffix(".json")  # π.χ. q500
+        tags[split] = cfg[f"{split}_subset"].split("_")[-1].removesuffix(".json")
+    return eval_sets, tags
 
-    retriever = ExampleRetriever(splits["train"], cfg["example_pool_queries"]) if cfg["k_examples"] else None
+
+def load_model(cfg):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     tok = AutoTokenizer.from_pretrained(cfg["model"])
     tok.padding_side = "left"
@@ -180,8 +176,10 @@ def run(cfg, max_queries=None):
                                bnb_4bit_compute_dtype=torch.float16) if cfg["load_in_4bit"] else None
     model = AutoModelForCausalLM.from_pretrained(cfg["model"], quantization_config=quant,
                                                  torch_dtype=torch.float16, device_map="auto")
-    model.eval()
+    return model, tok
 
+
+def score_eval_sets(model, tok, eval_sets, cfg, out_dir, retriever=None):
     logps = {}
     for split, df in eval_sets.items():
         t0 = time.time()
@@ -193,7 +191,11 @@ def run(cfg, max_queries=None):
         print(f"{split}: {len(df)} ζεύγη, {df['query_id'].nunique()} queries, ~{np.mean(n_tok):.0f} tokens/prompt")
         logps[split] = label_probs(model, tok, prompts, cfg)
         print(f"{split}: {time.time() - t0:.0f}s")
+    return logps
 
+
+def write_results(cfg, name, eval_sets, tags, logps, extra=None):
+    """Εκδοχή χωρίς και με calibration (offsets από το val) → predictions, metrics, config."""
     offsets, val_f1 = fit_offsets(logps["val"], eval_sets["val"]["esci_label"])
     print(f"calibration offsets {dict(zip(LABELS, offsets.round(2)))} · val macro-F1 {val_f1:.4f}")
 
@@ -207,7 +209,7 @@ def run(cfg, max_queries=None):
             preds = to_predictions(df, proba, LABELS)
             preds.to_parquet(vdir / f"predictions_{split}.parquet", index=False)
             res = {"experiment": name + variant, "subset": cfg[f"{split}_subset"],
-                   "offsets": dict(zip(LABELS, b.round(3).tolist())),
+                   "offsets": dict(zip(LABELS, b.round(3).tolist())), **(extra or {}),
                    **evaluate(preds, df[GOLD_COLS], seed=cfg["seed"])}
             (vdir / f"metrics_{split}_{tags[split]}.json").write_text(
                 json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -216,6 +218,23 @@ def run(cfg, max_queries=None):
                   f"F1 {c['f1_per_class']} nDCG@10 {res['ranking']['ndcg@10']}")
         with open(vdir / "config.yaml", "w", encoding="utf-8") as f:
             yaml.safe_dump(cfg, f, allow_unicode=True, sort_keys=False)
+
+
+def run(cfg, max_queries=None):
+    import torch
+
+    torch.manual_seed(cfg["seed"])
+    name = cfg["name"] + ("_smoke" if max_queries else "")
+    out_dir = ROOT / "results" / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    splits = load_splits(cfg["data_dir"], ["train", "val", "test"])
+    eval_sets, tags = load_eval_sets(cfg, splits, max_queries)
+    retriever = ExampleRetriever(splits["train"], cfg["example_pool_queries"]) if cfg["k_examples"] else None
+
+    model, tok = load_model(cfg)
+    model.eval()
+    logps = score_eval_sets(model, tok, eval_sets, cfg, out_dir, retriever)
+    write_results(cfg, name, eval_sets, tags, logps)
 
 
 def main():
