@@ -1,0 +1,19 @@
+# Ψηφιακός βοηθός (src/assistant.py, app/streamlit_app.py). GPU/Colab (T4).
+# Η κατάταξη γίνεται με το αξιολογημένο μοντέλο llm_qlora_qwen7b_calibrated (ίδιο prompt, ίδια offsets).
+name: assistant
+model: Qwen/Qwen2.5-7B-Instruct
+load_in_4bit: true
+adapter: results/llm_qlora_qwen7b/adapter        # src/qlora.py --train-only (ή αντίγραφο από το Google Drive)
+offsets: {E: 0.0, S: 0.0, C: -0.5, I: 0.0}       # από results/llm_qlora_qwen7b_calibrated (επιλογή στο val_q150)
+data_dir: data/processed/esci_small_us
+k_examples: 0
+max_chars: {title: 200, bullets: 500, description: 300}
+n_candidates: 30          # υποψήφια από το BM25 ανά αναζήτηση
+top_k: 5                  # προϊόντα στην απάντηση
+batch_size: 8
+history_turns: 6          # πόσα προηγούμενα μηνύματα βλέπει το βήμα κατανόησης
+max_new_tokens: {understand: 200, explain: 450}
+log_path: results/assistant/conversations.jsonl   # για την αξιολόγηση faithfulness· εκτός git
+messages:
+  no_results: "Δεν βρέθηκαν προϊόντα στον κατάλογο για αυτή την αναζήτηση. Δοκίμασε να την περιγράψεις αλλιώς."
+  no_good_match: "Δεν βρήκα προϊόν που να ταιριάζει ακριβώς· αυτά είναι τα πιο κοντινά:"

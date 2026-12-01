@@ -18,6 +18,7 @@ src/llm_rag.py (k_examples = 0)· η μόνη διαφορά είναι ότι �
 Χρήση (GPU· Colab):
     python -m src.qlora --config configs/llm_qlora_qwen7b.yaml [--max-queries 3 --train-pairs 32]
     python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --adapter results/llm_qlora_qwen7b/adapter
+    python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --train-only   # μόνο adapter (για τον βοηθό)
 """
 import argparse
 import json
@@ -111,7 +112,7 @@ def train_lora(model, tok, train, cfg, out_dir):
     return model, round(time.time() - t0)
 
 
-def run(cfg, max_queries=None, train_pairs=None, adapter=None):
+def run(cfg, max_queries=None, train_pairs=None, adapter=None, train_only=False):
     import torch
 
     torch.manual_seed(cfg["seed"])
@@ -131,6 +132,9 @@ def run(cfg, max_queries=None, train_pairs=None, adapter=None):
         cfg["train_pairs"] = train_pairs or cfg["train_pairs"]
         train = sample_train(splits["train"], cfg["train_pairs"], cfg["class_sampling_power"], cfg["seed"])
         model, seconds = train_lora(model, tok, train, cfg, out_dir)
+        if train_only:
+            print(f"adapter → {out_dir / 'adapter'} (χωρίς αξιολόγηση)")
+            return
         extra = {"train_pairs": len(train), "train_label_counts": {k: int(v) for k, v in train["esci_label"].value_counts().items()},
                  "train_seconds": seconds}
     model.eval()
@@ -146,8 +150,9 @@ def main():
     parser.add_argument("--max-queries", type=int, default=None, help="smoke test σε λίγα queries")
     parser.add_argument("--train-pairs", type=int, default=None, help="αντικαθιστά το train_pairs του config")
     parser.add_argument("--adapter", default=None, help="έτοιμος LoRA adapter· χωρίς εκπαίδευση")
+    parser.add_argument("--train-only", action="store_true", help="μόνο εκπαίδευση και αποθήκευση του adapter")
     args = parser.parse_args()
-    run(load_config(args.config), args.max_queries, args.train_pairs, args.adapter)
+    run(load_config(args.config), args.max_queries, args.train_pairs, args.adapter, args.train_only)
 
 
 if __name__ == "__main__":

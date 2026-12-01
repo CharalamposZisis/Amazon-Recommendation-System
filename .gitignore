@@ -232,3 +232,4 @@ results/**/predictions_*.parquet
 *.pt
 results/*_smoke/
 results/**/adapter/
+results/assistant/

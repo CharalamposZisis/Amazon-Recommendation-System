@@ -142,6 +142,14 @@ done
   Loss: cross-entropy στα 4 logits E/S/C/I της θέσης απάντησης, δηλαδή εκεί που διαβάζει και η αξιολόγηση. Calibration στο val όπως πριν.
   Ο adapter γράφεται στο `results/llm_qlora_qwen7b/adapter/` (εκτός git)· με `--adapter` η εκπαίδευση παραλείπεται.
   Notebook: `notebooks/colab_03_qlora.ipynb`.
+- **Ψηφιακός βοηθός (chat)**: `src/assistant.py` (λογική) και `app/streamlit_app.py` (interface), config `configs/assistant.yaml`.
+  Ανά μήνυμα: (1) το LLM μετατρέπει το αίτημα σε αγγλική αναζήτηση (πλήρη για την κατάταξη, χωρίς τις αρνήσεις για το BM25)
+  ή κάνει διευκρινιστική ερώτηση, (2) BM25 στον κατάλογο του ESCI small-us (482.105 προϊόντα), (3) κατάταξη με το QLoRA μοντέλο
+  (ίδιο prompt και offsets με το `llm_qlora_qwen7b_calibrated`), (4) εξήγηση μόνο από τα στοιχεία των προϊόντων.
+  Ένα μοντέλο στη μνήμη· ο adapter ενεργοποιείται μόνο στην κατάταξη. Οι συνομιλίες γράφονται σε jsonl (για faithfulness).
+  Colab: `notebooks/colab_04_assistant.ipynb` (adapter στο Google Drive, link μέσω cloudflared).
+  Δοκιμή χωρίς interface: `python -m src.assistant --message "wireless earbuds for running" --message "και αδιάβροχα"`.
+  Μόνο εκπαίδευση του adapter: `python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --train-only`.
 - **Σταθερά υποσύνολα** (`src/subsets.py`): τα LLMs αξιολογούνται σε 500 queries του test (`configs/subsets/test_q500.json`,
   seed 42) και 150 του val. Όλα τα άλλα μοντέλα ξαναβαθμολογούνται στο ίδιο υποσύνολο από τα predictions τους:
   `python -m src.report --split test --subset configs/subsets/test_q500.json` → `results/summary_test_q500.csv`.
@@ -163,7 +171,8 @@ done
 ## Δομή
 
 ```
-src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, subsets.py, report.py, significance.py)
+app/        chat interface (Streamlit)
+src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, assistant.py, subsets.py, report.py, significance.py)
 configs/    ένα yaml ανά πείραμα
 notebooks/  EDA και παρουσίαση αποτελεσμάτων
 results/    metrics και γραφήματα
