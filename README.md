@@ -150,6 +150,8 @@ done
   μοντέλων σε nDCG@10 ανά query, με 95% CI και p-value:
   `python -m src.significance --split test --subset configs/subsets/test_q500.json --pairs llm_zeroshot_qwen7b:cross_encoder_minilm`
   → `results/significance_test_q500.csv`. Χρειάζεται τα predictions των μοντέλων τοπικά.
+  Με `--metric macro_f1` ο έλεγχος γίνεται στο macro-F1 (άθροισμα των confusion matrices των queries κάθε δείγματος)
+  → `results/significance_test_q500_macro_f1.csv`.
 
 Ροή: Colab → **File → Upload notebook** → `notebooks/colab_01_dense_cross_encoder.ipynb` → Runtime: **T4 GPU** →
 **Run all**. Το notebook κατεβάζει τον κώδικα (GitHub) και το ESCI, ξαναφτιάχνει τα ίδια splits (με έλεγχο ότι

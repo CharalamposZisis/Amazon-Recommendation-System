@@ -47,8 +47,13 @@ def evaluate_on_subset(split, subset_path):
         if preds["query_id"].nunique() != len(qids):
             print(f"skip {path.parent.name}: δεν έχει predictions για όλο το υποσύνολο")
             continue
-        res = {"experiment": path.parent.name, "subset": subset_path, **evaluate(preds, gold, seed=42)}
-        (path.parent / f"metrics_{split}_{tag}.json").write_text(
+        out = path.parent / f"metrics_{split}_{tag}.json"
+        # κρατάμε πεδία που δεν βγαίνουν από το evaluate (π.χ. offsets, train_pairs του Colab)
+        old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        new = evaluate(preds, gold, seed=42)
+        extra = {k: v for k, v in old.items() if k not in new and k not in ("experiment", "subset")}
+        res = {"experiment": path.parent.name, "subset": subset_path, **extra, **new}
+        out.write_text(
             json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     return tag
 

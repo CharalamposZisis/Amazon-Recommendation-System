@@ -1,0 +1,132 @@
+{
+  "experiment": "llm_qlora_qwen7b",
+  "subset": "configs/subsets/test_q500.json",
+  "offsets": {
+    "E": 0.0,
+    "S": 0.0,
+    "C": 0.0,
+    "I": 0.0
+  },
+  "train_pairs": 2000,
+  "train_label_counts": {
+    "E": 722,
+    "S": 622,
+    "I": 415,
+    "C": 241
+  },
+  "train_seconds": 2766,
+  "n_rows": 10143,
+  "n_queries": 500,
+  "ranking": {
+    "ndcg@1": 0.7523,
+    "recall@1": 0.1489,
+    "ndcg@5": 0.7406,
+    "recall@5": 0.4706,
+    "ndcg@10": 0.776,
+    "recall@10": 0.7193,
+    "mrr": 0.8256,
+    "n_queries_ndcg": 500,
+    "n_queries_with_E": 500
+  },
+  "ranking_by_source": {
+    "behavioral": {
+      "ndcg@1": 0.8643,
+      "recall@1": 0.1017,
+      "ndcg@5": 0.7368,
+      "recall@5": 0.2695,
+      "ndcg@10": 0.6961,
+      "recall@10": 0.352,
+      "mrr": 0.8976,
+      "n_queries_ndcg": 14,
+      "n_queries_with_E": 14
+    },
+    "negations": {
+      "ndcg@1": 0.7553,
+      "recall@1": 0.147,
+      "ndcg@5": 0.6579,
+      "recall@5": 0.3561,
+      "ndcg@10": 0.673,
+      "recall@10": 0.5601,
+      "mrr": 0.8153,
+      "n_queries_ndcg": 38,
+      "n_queries_with_E": 38
+    },
+    "nlqec": {
+      "ndcg@1": 1.0,
+      "recall@1": 0.1458,
+      "ndcg@5": 0.9992,
+      "recall@5": 0.6042,
+      "ndcg@10": 0.9346,
+      "recall@10": 0.6667,
+      "mrr": 1.0,
+      "n_queries_ndcg": 2,
+      "n_queries_with_E": 2
+    },
+    "other": {
+      "ndcg@1": 0.7399,
+      "recall@1": 0.1587,
+      "ndcg@5": 0.7414,
+      "recall@5": 0.5059,
+      "ndcg@10": 0.788,
+      "recall@10": 0.771,
+      "mrr": 0.8164,
+      "n_queries_ndcg": 405,
+      "n_queries_with_E": 405
+    },
+    "parse_pattern": {
+      "ndcg@1": 0.822,
+      "recall@1": 0.0705,
+      "ndcg@5": 0.7983,
+      "recall@5": 0.2912,
+      "ndcg@10": 0.773,
+      "recall@10": 0.4838,
+      "mrr": 0.8937,
+      "n_queries_ndcg": 41,
+      "n_queries_with_E": 41
+    }
+  },
+  "classification": {
+    "accuracy": 0.5461,
+    "macro_f1": 0.5133,
+    "f1_per_class": {
+      "E": 0.6032,
+      "S": 0.5147,
+      "C": 0.4145,
+      "I": 0.5207
+    },
+    "confusion_matrix": {
+      "labels": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ],
+      "matrix": [
+        [
+          2529,
+          1092,
+          242,
+          409
+        ],
+        [
+          1245,
+          1789,
+          162,
+          577
+        ],
+        [
+          65,
+          34,
+          263,
+          72
+        ],
+        [
+          274,
+          264,
+          168,
+          958
+        ]
+      ]
+    }
+  }
+}
