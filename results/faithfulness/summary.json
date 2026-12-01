@@ -1,0 +1,58 @@
+{
+  "n_requests": 50,
+  "judge_model": "Qwen/Qwen2.5-7B-Instruct",
+  "variants": {
+    "basic": {
+      "responses": 48,
+      "sentences": 200,
+      "claims": 760,
+      "claim_supported": 0.7961,
+      "claim_unsupported": 0.2,
+      "claim_contradicted": 0.0039,
+      "claim_unparsed": 0.0,
+      "sentence_faithful": 0.395,
+      "label_mismatch_sentences": 29,
+      "phantom_product_lines": 0,
+      "response_hallucination_rate": 0.9375,
+      "covered_all_products": 0.6875,
+      "language_ok": {
+        "el": 1.0,
+        "en": 1.0
+      },
+      "explain_seconds_mean": 16.41
+    },
+    "strict": {
+      "responses": 48,
+      "sentences": 219,
+      "claims": 975,
+      "claim_supported": 0.8862,
+      "claim_unsupported": 0.1118,
+      "claim_contradicted": 0.0021,
+      "claim_unparsed": 0.0,
+      "sentence_faithful": 0.621,
+      "label_mismatch_sentences": 0,
+      "phantom_product_lines": 0,
+      "response_hallucination_rate": 0.8542,
+      "covered_all_products": 0.8542,
+      "language_ok": {
+        "el": 0.875,
+        "en": 1.0
+      },
+      "explain_seconds_mean": 21.42
+    }
+  },
+  "paired_bootstrap_hallucination_strict_minus_basic": {
+    "delta": -0.0833,
+    "ci_low": -0.2083,
+    "ci_high": 0.0208,
+    "p_value": 0.1886,
+    "n": 48
+  },
+  "latency_seconds_mean": {
+    "understand": 3.13,
+    "retrieve": 0.01,
+    "rank": 10.7,
+    "explain_basic": 16.41,
+    "explain_strict": 21.42
+  }
+}

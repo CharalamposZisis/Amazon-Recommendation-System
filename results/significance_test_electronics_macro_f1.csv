@@ -1,0 +1,4 @@
+A,B,metric,delta,ci_low,ci_high,p_value,n_queries
+llm_qlora_qwen7b_calibrated,cross_encoder_minilm,macro_f1,-0.0163,-0.0462,0.0141,0.2964,279
+llm_qlora_qwen7b_calibrated,llm_zeroshot_qwen7b_calibrated,macro_f1,0.1439,0.1104,0.1778,0.0,279
+llm_qlora_qwen7b_calibrated,llm_rag_qwen7b_calibrated,macro_f1,0.1394,0.1062,0.1728,0.0,279

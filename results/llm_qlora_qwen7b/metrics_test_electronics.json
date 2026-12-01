@@ -1,0 +1,118 @@
+{
+  "experiment": "llm_qlora_qwen7b",
+  "subset": "configs/subsets/test_electronics.json",
+  "n_rows": 4687,
+  "n_queries": 279,
+  "ranking": {
+    "ndcg@1": 0.7586,
+    "recall@1": 0.1672,
+    "ndcg@5": 0.7168,
+    "recall@5": 0.5238,
+    "ndcg@10": 0.7697,
+    "recall@10": 0.7706,
+    "mrr": 0.8291,
+    "n_queries_ndcg": 279,
+    "n_queries_with_E": 279
+  },
+  "ranking_by_source": {
+    "behavioral": {
+      "ndcg@1": 1.0,
+      "recall@1": 0.125,
+      "ndcg@5": 0.7856,
+      "recall@5": 0.4375,
+      "ndcg@10": 0.7615,
+      "recall@10": 0.6875,
+      "mrr": 1.0,
+      "n_queries_ndcg": 2,
+      "n_queries_with_E": 2
+    },
+    "negations": {
+      "ndcg@1": 0.7632,
+      "recall@1": 0.1431,
+      "ndcg@5": 0.7034,
+      "recall@5": 0.5298,
+      "ndcg@10": 0.7297,
+      "recall@10": 0.727,
+      "mrr": 0.8465,
+      "n_queries_ndcg": 19,
+      "n_queries_with_E": 19
+    },
+    "nlqec": {
+      "ndcg@1": 0.775,
+      "recall@1": 0.1519,
+      "ndcg@5": 0.8329,
+      "recall@5": 0.6293,
+      "ndcg@10": 0.9007,
+      "recall@10": 0.9375,
+      "mrr": 0.875,
+      "n_queries_ndcg": 8,
+      "n_queries_with_E": 8
+    },
+    "other": {
+      "ndcg@1": 0.7483,
+      "recall@1": 0.1695,
+      "ndcg@5": 0.7116,
+      "recall@5": 0.5187,
+      "ndcg@10": 0.7674,
+      "recall@10": 0.7696,
+      "mrr": 0.818,
+      "n_queries_ndcg": 235,
+      "n_queries_with_E": 235
+    },
+    "parse_pattern": {
+      "ndcg@1": 0.8733,
+      "recall@1": 0.1752,
+      "ndcg@5": 0.7439,
+      "recall@5": 0.5503,
+      "ndcg@10": 0.7877,
+      "recall@10": 0.7631,
+      "mrr": 0.9333,
+      "n_queries_ndcg": 15,
+      "n_queries_with_E": 15
+    }
+  },
+  "classification": {
+    "accuracy": 0.5492,
+    "macro_f1": 0.5194,
+    "f1_per_class": {
+      "E": 0.6116,
+      "S": 0.5391,
+      "C": 0.4525,
+      "I": 0.4743
+    },
+    "confusion_matrix": {
+      "labels": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ],
+      "matrix": [
+        [
+          1144,
+          273,
+          201,
+          137
+        ],
+        [
+          716,
+          878,
+          159,
+          271
+        ],
+        [
+          56,
+          12,
+          238,
+          55
+        ],
+        [
+          70,
+          70,
+          93,
+          314
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "llm_zeroshot_qwen7b",
+  "subset": "configs/subsets/test_electronics.json",
+  "pairs": 4687,
+  "queries": 279,
+  "seconds": 1469.5,
+  "prompt_build_seconds": 1.4,
+  "pairs_per_second": 3.19,
+  "mean_prompt_tokens": 369,
+  "batch_size": 8,
+  "gpu": "Tesla T4",
+  "adapter": null
+}

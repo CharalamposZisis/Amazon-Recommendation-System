@@ -247,9 +247,10 @@ def fig_case_study(tag, case="electronics"):
                 if v is not None:
                     ax.barh(yi + off, v, height=0.34, color=FAMILY[MODELS[e][1]][1], alpha=alpha)
                     ax.text(v + 0.005, yi + off, f"{v:.3f}", va="center", fontsize=6.5, color=INK)
-        ax.set_title(f"{title}: διαφανές = test_{tag}, συμπαγές = {case}")
+        ax.set_title(title)
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(y, [MODELS[e][0] for e in exps])
+    fig.suptitle(f"Διαφανές = test_{tag} (όλες οι κατηγορίες) · συμπαγές = {case}", color=INK, fontsize=9)
     fig.tight_layout()
     save(fig, "case_study.png")
 

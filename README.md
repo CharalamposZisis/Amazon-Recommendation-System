@@ -180,6 +180,21 @@ done
   `notebooks/kaggle_06_ablations.ipynb`. Accelerator GPU T4 x2 (χρησιμοποιείται μία), Internet On, ο adapter ως Kaggle Dataset (Input),
   εκτέλεση με Save & Run All (Commit) και αποτελέσματα στο Output.
 
+Αποτελέσματα Kaggle 05 (2026-12-01, Tesla T4):
+- **Electronics** (279 test queries, 4.687 ζεύγη, `results/summary_test_electronics.csv`): QLoRA cal nDCG@10 0.7750 /
+  macro-F1 0.5258 · cross-encoder 0.7738 / 0.5421 · zero-shot 0.7589 / 0.3175 · RAG 0.7359 / 0.3434 · bge 0.7366 · bm25 0.7011.
+  Bootstrap (`results/significance_test_electronics*.csv`): QLoRA − cross-encoder nDCG +0.001 (p≈0.91), macro-F1 −0.016 (p≈0.30)
+  → ισοπαλία· QLoRA − zero-shot +0.019 (p≈0.02)· zero-shot − RAG +0.023 (p≈0.02). Ίδια εικόνα με το test_q500.
+- Έλεγχος συνέπειας: στα 190 κοινά ζεύγη με το test_q500, QLoRA/zero-shot δίνουν ίδια scores με το Colab (|Δ| ≤ 0.026).
+  Στο RAG διαφέρει ένα query («sanus blt2-b1»): καμία κοινή λέξη με train query → όλες οι BM25 ομοιότητες 0 →
+  το `argsort` διαλέγει αυθαίρετα παραδείγματα (εξαρτάται από την έκδοση numpy). Περιορισμός αναπαραγωγιμότητας του RAG.
+- Χρόνος πρόβλεψης (`results/cost.csv`): zero-shot 3.2 ζεύγη/s, QLoRA 2.5, RAG 2.0 (~590 έναντι ~369 tokens/prompt).
+- **Faithfulness** (`results/faithfulness/summary.json`, 48 απαντήσεις ανά εκδοχή, judge Qwen 7B):
+  ισχυρισμοί SUPPORTED basic 79.6% → strict 88.6%· πιστές προτάσεις 39.5% → 62.1%· προτάσεις με λάθος ετικέτα 29 → 0·
+  απαντήσεις με ≥1 μη τεκμηριωμένο ισχυρισμό 93.8% → 85.4% (paired bootstrap −0.083, CI [−0.21, +0.02], p≈0.19, όχι σημαντικό)·
+  ανύπαρκτα προϊόντα 0· σωστή γλώσσα στα ελληνικά 100% → 87.5%· χρόνος εξήγησης 16.4s → 21.4s.
+  Εκκρεμεί ο ανθρώπινος έλεγχος (`manual_check.csv`, στήλη `human_faithful`) για Cohen's κ.
+
 Ανάλυση αποτελεσμάτων (τοπικά, CPU):
 - `python -m src.figures` → `results/figures/` (σύγκριση μοντέλων, F1 ανά κλάση, confusion matrices, nDCG ανά πηγή query,
   significance, loss QLoRA· καμπύλη μάθησης και case study όταν υπάρχουν τα αποτελέσματα).
