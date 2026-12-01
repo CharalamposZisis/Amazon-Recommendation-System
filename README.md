@@ -176,6 +176,9 @@ done
 - **Ablations (προαιρετικά)**: καμπύλη μάθησης QLoRA (`--train-pairs 500/1000/4000` → `llm_qlora_qwen7b_n<N>`) και QLoRA + RAG
   (`configs/llm_qlora_rag_qwen7b.yaml`· στην εκπαίδευση εξαιρείται το ίδιο query από τα παραδείγματα).
   Colab: `notebooks/colab_06_ablations.ipynb` (ένα πείραμα ανά session, αποθήκευση στο Drive).
+- **Kaggle** (εναλλακτική όταν το Colab δεν δίνει GPU· 30 ώρες GPU/εβδομάδα): `notebooks/kaggle_05_case_study_faithfulness.ipynb`,
+  `notebooks/kaggle_06_ablations.ipynb`. Accelerator GPU T4 x2 (χρησιμοποιείται μία), Internet On, ο adapter ως Kaggle Dataset (Input),
+  εκτέλεση με Save & Run All (Commit) και αποτελέσματα στο Output.
 
 Ανάλυση αποτελεσμάτων (τοπικά, CPU):
 - `python -m src.figures` → `results/figures/` (σύγκριση μοντέλων, F1 ανά κλάση, confusion matrices, nDCG ανά πηγή query,
