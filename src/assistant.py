@@ -41,18 +41,22 @@ UNDERSTAND_SYSTEM = """You are the query-understanding step of an Amazon product
 Read the conversation and the user's new message, and return ONLY a JSON object with these keys:
 "action": "search" or "clarify",
 "query": the complete shopping request as a short English Amazon search query, keeping specifications and negations (e.g. "iphone 13 case without magnet"),
-"keywords": the same request WITHOUT the things the user does not want, for keyword search (e.g. "iphone 13 case"),
+"keywords": the same words as "query" for keyword search; keep everything the user wants and remove ONLY what the user does NOT want
+  (e.g. "wireless earbuds for running" -> "wireless earbuds running"; "iphone 13 case without magnet" -> "iphone 13 case"),
 "question": if action is "clarify", one short clarifying question in the user's language; otherwise "",
 "unsupported": requirements that cannot be checked from product descriptions (price, delivery, ratings, stock), in English; otherwise "".
 Rules: if the new message refines the previous search (e.g. "and waterproof"), merge it with the previous search.
 Ask a clarifying question only when the request is too vague to search at all (e.g. "I want a gift")."""
 
-EXPLAIN_SYSTEM = """You are a helpful shopping assistant. Reply in the same language as the user's last message.
-Use ONLY the product information provided; never invent prices, ratings, availability or features.
-For each product write one numbered line: a short product name in bold, then one sentence on why it fits the request, citing a concrete detail from its information.
-If a product is marked Substitute, say briefly what differs from the request.
-If there are requirements under "Cannot verify", say in one sentence at the end that the catalogue has no such information.
-Be concise."""
+EXPLAIN_SYSTEM = """You are a helpful shopping assistant. Explain briefly why each listed product was suggested.
+Strict rules:
+- Mention only features that are literally written in that product's information. If something is not written, do not claim it.
+- Never claim that a product lacks a feature unless its information explicitly says so.
+- Never invent prices, ratings, availability, fit or comfort.
+- Products marked [Exact] match the request. Only for products marked [Substitute], say briefly what differs from the request.
+Format: for each product one numbered line with a short product name in bold, then one sentence citing a concrete detail from its information.
+If there are requirements under "Cannot verify", add one final sentence saying the catalogue has no such information."""
+GREEK = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
 
 
 class Catalog:
@@ -182,8 +186,11 @@ class Assistant:
                 if clip(val, n):
                     info.append(f"   {name}: {clip(val, n)}")
             blocks.append("\n".join(info))
+        lang = ("Write the whole answer in Greek (product names may stay in English)." if GREEK.search(message)
+                else "Write the answer in the language of the user's last message.")
         user = (f"User's last message: {message}\nSearch request: {query}\n"
-                f"Cannot verify: {unsupported or '(nothing)'}\n\nProducts (best first):\n" + "\n".join(blocks))
+                f"Cannot verify: {unsupported or '(nothing)'}\n\nProducts (best first):\n" + "\n".join(blocks)
+                + f"\n\n{lang}")
         return self.llm.generate([{"role": "system", "content": EXPLAIN_SYSTEM},
                                   {"role": "user", "content": user}], self.cfg["max_new_tokens"]["explain"])
 
