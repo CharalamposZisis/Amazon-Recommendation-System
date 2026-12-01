@@ -1,0 +1,13 @@
+gold,pred,n_llm_qlora_qwen7b_calibrated,n_cross_encoder_minilm,share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm
+S,E,1273,1114,0.5397
+E,S,1098,1179,0.5373
+S,I,607,409,0.3476
+E,I,449,332,0.3853
+I,E,305,355,0.4557
+I,S,266,417,0.4398
+E,C,147,77,0.2517
+I,C,98,66,0.3061
+S,C,93,70,0.2903
+C,I,88,77,0.4205
+C,E,79,135,0.5696
+C,S,35,63,0.3429

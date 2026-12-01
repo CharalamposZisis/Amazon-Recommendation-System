@@ -19,6 +19,8 @@ src/llm_rag.py (k_examples = 0)· η μόνη διαφορά είναι ότι �
     python -m src.qlora --config configs/llm_qlora_qwen7b.yaml [--max-queries 3 --train-pairs 32]
     python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --adapter results/llm_qlora_qwen7b/adapter
     python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --train-only   # μόνο adapter (για τον βοηθό)
+    python -m src.qlora --config configs/llm_qlora_qwen7b.yaml --train-pairs 500   # καμπύλη μάθησης → _n500
+    python -m src.qlora --config configs/llm_qlora_rag_qwen7b.yaml                 # QLoRA + RAG (k_examples 4)
 """
 import argparse
 import json
@@ -28,7 +30,8 @@ import numpy as np
 
 from src.baselines import ROOT, load_config, load_splits
 from src.evaluate import LABELS
-from src.llm_rag import build_prompt, load_eval_sets, load_model, score_eval_sets, write_results
+from src.llm_rag import (ExampleRetriever, build_prompt, load_eval_sets, load_model, score_eval_sets,
+                         write_results)
 
 LABEL2ID = {lab: i for i, lab in enumerate(LABELS)}
 
@@ -48,7 +51,7 @@ def label_token_ids(tok):
     return [i[0] for i in ids]
 
 
-def train_lora(model, tok, train, cfg, out_dir):
+def train_lora(model, tok, train, cfg, out_dir, retriever=None):
     import torch
     from peft import LoraConfig, get_peft_model
 
@@ -64,7 +67,8 @@ def train_lora(model, tok, train, cfg, out_dir):
     label_ids = torch.tensor(label_token_ids(tok), device=base.device)
     W = base.lm_head.weight[label_ids].detach()  # (4, hidden): μόνο οι γραμμές των E/S/C/I
 
-    prompts = [build_prompt(tok, row, None, cfg) for _, row in train.iterrows()]
+    exs = retriever.examples_for(train, cfg["k_examples"], exclude_same_query=True) if retriever else {}
+    prompts = [build_prompt(tok, row, exs.get(i), cfg) for i, row in train.iterrows()]
     y = torch.tensor(train["esci_label"].map(LABEL2ID).to_numpy())
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=0.0)
@@ -116,12 +120,17 @@ def run(cfg, max_queries=None, train_pairs=None, adapter=None, train_only=False)
     import torch
 
     torch.manual_seed(cfg["seed"])
-    name = cfg["name"] + ("_smoke" if max_queries else "")
+    name = cfg["name"]
+    if train_pairs and train_pairs != cfg["train_pairs"] and not max_queries:
+        name += f"_n{train_pairs}"  # καμπύλη μάθησης: π.χ. llm_qlora_qwen7b_n500
+    name += "_smoke" if max_queries else ""
     out_dir = ROOT / "results" / name
     out_dir.mkdir(parents=True, exist_ok=True)
     splits = load_splits(cfg["data_dir"], ["train", "val", "test"])
     eval_sets, tags = load_eval_sets(cfg, splits, max_queries)
     model, tok = load_model(cfg)
+    # QLoRA + RAG (k_examples > 0): ίδια retrieved παραδείγματα στην εκπαίδευση και στην αξιολόγηση
+    retriever = ExampleRetriever(splits["train"], cfg["example_pool_queries"]) if cfg["k_examples"] else None
 
     extra = {}
     if adapter:
@@ -131,7 +140,7 @@ def run(cfg, max_queries=None, train_pairs=None, adapter=None, train_only=False)
     else:
         cfg["train_pairs"] = train_pairs or cfg["train_pairs"]
         train = sample_train(splits["train"], cfg["train_pairs"], cfg["class_sampling_power"], cfg["seed"])
-        model, seconds = train_lora(model, tok, train, cfg, out_dir)
+        model, seconds = train_lora(model, tok, train, cfg, out_dir, retriever)
         if train_only:
             print(f"adapter → {out_dir / 'adapter'} (χωρίς αξιολόγηση)")
             return
@@ -140,8 +149,8 @@ def run(cfg, max_queries=None, train_pairs=None, adapter=None, train_only=False)
     model.eval()
     with torch.no_grad():
         eval_cfg = {**cfg, "batch_size": cfg["batch_size_eval"]}
-        logps = score_eval_sets(model.get_base_model(), tok, eval_sets, eval_cfg, out_dir)
-    write_results(cfg, name, eval_sets, tags, logps, extra)
+        logps = score_eval_sets(model.get_base_model(), tok, eval_sets, eval_cfg, out_dir, retriever)
+    write_results({**cfg, "name": name}, name, eval_sets, tags, logps, extra)
 
 
 def main():

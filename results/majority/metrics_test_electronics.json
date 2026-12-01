@@ -1,0 +1,118 @@
+{
+  "experiment": "majority",
+  "subset": "configs/subsets/test_electronics.json",
+  "n_rows": 4687,
+  "n_queries": 279,
+  "ranking": {
+    "ndcg@1": 0.4637,
+    "recall@1": 0.078,
+    "ndcg@5": 0.476,
+    "recall@5": 0.3128,
+    "ndcg@10": 0.5738,
+    "recall@10": 0.6168,
+    "mrr": 0.595,
+    "n_queries_ndcg": 279,
+    "n_queries_with_E": 279
+  },
+  "ranking_by_source": {
+    "behavioral": {
+      "ndcg@1": 1.0,
+      "recall@1": 0.125,
+      "ndcg@5": 0.5237,
+      "recall@5": 0.25,
+      "ndcg@10": 0.6418,
+      "recall@10": 0.625,
+      "mrr": 1.0,
+      "n_queries_ndcg": 2,
+      "n_queries_with_E": 2
+    },
+    "negations": {
+      "ndcg@1": 0.4579,
+      "recall@1": 0.0698,
+      "ndcg@5": 0.4541,
+      "recall@5": 0.3256,
+      "ndcg@10": 0.5759,
+      "recall@10": 0.6896,
+      "mrr": 0.5974,
+      "n_queries_ndcg": 19,
+      "n_queries_with_E": 19
+    },
+    "nlqec": {
+      "ndcg@1": 0.525,
+      "recall@1": 0.0755,
+      "ndcg@5": 0.5922,
+      "recall@5": 0.5286,
+      "ndcg@10": 0.657,
+      "recall@10": 0.7726,
+      "mrr": 0.7292,
+      "n_queries_ndcg": 8,
+      "n_queries_with_E": 8
+    },
+    "other": {
+      "ndcg@1": 0.4624,
+      "recall@1": 0.0805,
+      "ndcg@5": 0.4782,
+      "recall@5": 0.3101,
+      "ndcg@10": 0.5741,
+      "recall@10": 0.6098,
+      "mrr": 0.5926,
+      "n_queries_ndcg": 235,
+      "n_queries_with_E": 235
+    },
+    "parse_pattern": {
+      "ndcg@1": 0.3867,
+      "recall@1": 0.044,
+      "ndcg@5": 0.4004,
+      "recall@5": 0.2324,
+      "ndcg@10": 0.5132,
+      "recall@10": 0.5496,
+      "mrr": 0.5035,
+      "n_queries_ndcg": 15,
+      "n_queries_with_E": 15
+    }
+  },
+  "classification": {
+    "accuracy": 0.3744,
+    "macro_f1": 0.1362,
+    "f1_per_class": {
+      "E": 0.5449,
+      "S": 0.0,
+      "C": 0.0,
+      "I": 0.0
+    },
+    "confusion_matrix": {
+      "labels": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ],
+      "matrix": [
+        [
+          1755,
+          0,
+          0,
+          0
+        ],
+        [
+          2024,
+          0,
+          0,
+          0
+        ],
+        [
+          361,
+          0,
+          0,
+          0
+        ],
+        [
+          547,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

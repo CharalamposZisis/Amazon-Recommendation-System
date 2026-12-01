@@ -87,9 +87,12 @@ python -m src.category_subset --category Electronics
 Έξοδος στο `results/eda/categories/<category>/`· notebook: `notebooks/02_eda_category_subset.ipynb`
 (η κατηγορία ορίζεται στη μεταβλητή `CATEGORY` στην αρχή).
 
+Το script γράφει και τα υποσύνολα του case study `configs/subsets/{val,test}_electronics.json`
+(ορισμός: «≥50% των E products του query στο meta», 54 val / 279 test queries).
+
 > **Περιορισμός (Electronics):** το join μέσω ASIN βρίσκει μόνο ~2.5% των ESCI products και, σε
-> προφανώς-electronics queries, μόνο ~30% των E products. Το υποσύνολο (856 queries με
-> ορισμό «≥50% των E products στο meta») είναι προκαταρκτικό.
+> προφανώς-electronics queries, μόνο ~30% των E products. Άρα το υποσύνολο είναι «queries όπου
+> τα σωστά προϊόντα είναι αναγνωρίσιμα electronics», όχι όλα τα electronics queries.
 
 ## Αξιολόγηση (κοινή για όλα τα μοντέλα)
 
@@ -161,6 +164,27 @@ done
   Με `--metric macro_f1` ο έλεγχος γίνεται στο macro-F1 (άθροισμα των confusion matrices των queries κάθε δείγματος)
   → `results/significance_test_q500_macro_f1.csv`.
 
+- **Case study Electronics** (`src/llm_subset.py`): τα ήδη αξιολογημένα LLMs (ίδια offsets, ίδιος adapter) τρέχουν στα
+  279 test queries της κατηγορίας· γράφουν `predictions_test_electronics.parquet` και `timing_test_electronics.json`.
+  Τα `src.report`/`src.significance` με `--subset configs/subsets/test_electronics.json` τα προτιμούν αυτόματα.
+- **Faithfulness των εξηγήσεων** (`src/faithfulness.py`, config `configs/faithfulness.yaml`): ο βοηθός απαντά σε 40 queries του
+  test_q500 + 10 ελληνικά αιτήματα με δύο εκδοχές του prompt εξήγησης (`basic`, `strict`) πάνω στα ίδια προϊόντα·
+  LLM-as-judge κρίνει κάθε ισχυρισμό (SUPPORTED / UNSUPPORTED / CONTRADICTED), συν έλεγχοι για λάθος ετικέτα, ανύπαρκτο
+  προϊόν και γλώσσα. `summary` → `results/faithfulness/summary.json` και `manual_check.csv` για ανθρώπινο έλεγχο
+  (μετά `summary --agreement results/faithfulness/manual_check.csv` → συμφωνία judge–ανθρώπου, Cohen's κ).
+  Colab: `notebooks/colab_05_case_study_faithfulness.ipynb` (μαζί με το case study).
+- **Ablations (προαιρετικά)**: καμπύλη μάθησης QLoRA (`--train-pairs 500/1000/4000` → `llm_qlora_qwen7b_n<N>`) και QLoRA + RAG
+  (`configs/llm_qlora_rag_qwen7b.yaml`· στην εκπαίδευση εξαιρείται το ίδιο query από τα παραδείγματα).
+  Colab: `notebooks/colab_06_ablations.ipynb` (ένα πείραμα ανά session, αποθήκευση στο Drive).
+
+Ανάλυση αποτελεσμάτων (τοπικά, CPU):
+- `python -m src.figures` → `results/figures/` (σύγκριση μοντέλων, F1 ανά κλάση, confusion matrices, nDCG ανά πηγή query,
+  significance, loss QLoRA· καμπύλη μάθησης και case study όταν υπάρχουν τα αποτελέσματα).
+- `python -m src.error_analysis` → `results/error_analysis/` (QLoRA vs cross-encoder: είδη λαθών, συμφωνία ανά ζεύγος,
+  queries με τη μεγαλύτερη διαφορά, nDCG ανά μήκος query, δείγμα 60 λαθών για χειροκίνητη κατηγοριοποίηση).
+- `python -m src.cost [--measure-cpu]` → `results/cost.csv`: μόνο μετρημένοι χρόνοι εκπαίδευσης/πρόβλεψης ανά μοντέλο
+  (BM25/TF-IDF μετριούνται τοπικά με `--measure-cpu`). Οι LLMs καταγράφουν πλέον τον χρόνο σε `timing_<split>_<tag>.json`.
+
 Ροή: Colab → **File → Upload notebook** → `notebooks/colab_01_dense_cross_encoder.ipynb` → Runtime: **T4 GPU** →
 **Run all**. Το notebook κατεβάζει τον κώδικα (GitHub) και το ESCI, ξαναφτιάχνει τα ίδια splits (με έλεγχο ότι
 βγαίνουν ίδια) και στο τέλος κατεβάζει το `results_colab01.zip` με τα metrics.
@@ -172,7 +196,7 @@ done
 
 ```
 app/        chat interface (Streamlit)
-src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, assistant.py, subsets.py, report.py, significance.py)
+src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, llm_subset.py, assistant.py, faithfulness.py, subsets.py, report.py, significance.py, figures.py, error_analysis.py, cost.py)
 configs/    ένα yaml ανά πείραμα
 notebooks/  EDA και παρουσίαση αποτελεσμάτων
 results/    metrics και γραφήματα

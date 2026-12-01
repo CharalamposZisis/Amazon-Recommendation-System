@@ -10,8 +10,9 @@ product_id (ASIN) του υπάρχει ως parent_asin στο meta_<X> του 
    προφανώς ανήκουν στην κατηγορία, ποσοστό products που βρίσκει το join (≈ recall).
 3. EDA στο υποσύνολο (ορισμός: >=50% των E products του query στην κατηγορία),
    σε σύγκριση με όλο το small-us.
+4. Γράφει τα υποσύνολα του case study: configs/subsets/{val,test}_<category>.json.
 
-Δεν αλλάζει τα splits· μόνο μετράει.
+Δεν αλλάζει τα splits.
 
 Χρήση:
     python -m src.category_subset --category Electronics
@@ -94,6 +95,22 @@ def coverage(esci, meta):
         }
     per_q["in_subset"] = defs[SUBSET_DEF]
     return m, per_q, out
+
+
+def write_subsets(per_q, category):
+    """configs/subsets/<split>_<category>.json για val/test (ίδια μορφή με src/subsets.py).
+
+    Ορισμός (τελικός, 2026-12-01): queries με >=50% των E products τους στην κατηγορία.
+    Χρησιμοποιείται για το case study (src/llm_subset.py, src/report.py --subset).
+    """
+    out = ROOT / "configs" / "subsets"
+    out.mkdir(parents=True, exist_ok=True)
+    for split in ["val", "test"]:
+        qids = sorted(int(q) for q in per_q.index[per_q["in_subset"] & (per_q["split"] == split)])
+        sub = {"split": split, "n_queries": len(qids), "definition": f"{category}: {SUBSET_DEF} in meta_{category}",
+               "query_ids": qids}
+        (out / f"{split}_{slug(category)}.json").write_text(json.dumps(sub), encoding="utf-8")
+        print(f"{split}_{slug(category)}: {len(qids)} queries")
 
 
 def keyword_check(m, category):
@@ -253,6 +270,7 @@ def main():
 
     esci, meta = load(cfg, category)
     m, per_q, cov = coverage(esci, meta)
+    write_subsets(per_q, category)
     kw, kw_missed = keyword_check(m, category)
     sub, sub_q, words, eda_out = subset_eda(m, per_q, category)
 

@@ -1,0 +1,72 @@
+{
+  "A": "llm_qlora_qwen7b_calibrated",
+  "B": "cross_encoder_minilm",
+  "subset": "test_q500",
+  "pairs": 10143,
+  "pair_agreement": {
+    "both_correct": 0.4076,
+    "only_llm_qlora_qwen7b_calibrated": 0.145,
+    "only_cross_encoder_minilm": 0.1691,
+    "both_wrong": 0.2783
+  },
+  "same_wrong_label_share_of_A_errors": 0.4639,
+  "query_ndcg10_diff": {
+    "wins_A": 265,
+    "ties": 31,
+    "wins_B": 204
+  },
+  "top_error_types_A": [
+    {
+      "gold": "S",
+      "pred": "E",
+      "n_llm_qlora_qwen7b_calibrated": 1273,
+      "n_cross_encoder_minilm": 1114,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.5397
+    },
+    {
+      "gold": "E",
+      "pred": "S",
+      "n_llm_qlora_qwen7b_calibrated": 1098,
+      "n_cross_encoder_minilm": 1179,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.5373
+    },
+    {
+      "gold": "S",
+      "pred": "I",
+      "n_llm_qlora_qwen7b_calibrated": 607,
+      "n_cross_encoder_minilm": 409,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.3476
+    },
+    {
+      "gold": "E",
+      "pred": "I",
+      "n_llm_qlora_qwen7b_calibrated": 449,
+      "n_cross_encoder_minilm": 332,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.3853
+    },
+    {
+      "gold": "I",
+      "pred": "E",
+      "n_llm_qlora_qwen7b_calibrated": 305,
+      "n_cross_encoder_minilm": 355,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.4557
+    },
+    {
+      "gold": "I",
+      "pred": "S",
+      "n_llm_qlora_qwen7b_calibrated": 266,
+      "n_cross_encoder_minilm": 417,
+      "share_of_llm_qlora_qwen7b_calibrated_errors_also_made_by_cross_encoder_minilm": 0.4398
+    }
+  ],
+  "categories_for_manual_analysis": {
+    "annotation": "η gold ετικέτα φαίνεται αμφίβολη / ασυνεπής",
+    "spec_mismatch": "λάθος μέγεθος, χρώμα, ποσότητα, μοντέλο ή συμβατότητα που ο ranker δεν πρόσεξε",
+    "negation": "το query αποκλείει κάτι (without/no/not) που το προϊόν έχει",
+    "brand": "λάθος ή άγνωστη μάρκα",
+    "accessory": "αξεσουάρ/συμπλήρωμα αντί για το κύριο προϊόν (ή αντίστροφα)",
+    "missing_info": "τα στοιχεία του προϊόντος δεν αρκούν για να κριθεί",
+    "vague_query": "το query είναι πολύ γενικό για αυστηρή απόφαση E/S",
+    "other": "άλλο"
+  }
+}

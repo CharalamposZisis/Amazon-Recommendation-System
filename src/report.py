@@ -27,8 +27,16 @@ def collect(split):
     return df.reindex(columns=[c for c in COLS if c in df]).sort_values("ndcg@10", ascending=False)
 
 
+def predictions_path(exp_dir, split, tag=None):
+    """predictions_<split>_<tag>.parquet αν υπάρχει (π.χ. LLM που έτρεξε μόνο στο case study),
+    αλλιώς predictions_<split>.parquet."""
+    if tag and (exp_dir / f"predictions_{split}_{tag}.parquet").exists():
+        return exp_dir / f"predictions_{split}_{tag}.parquet"
+    return exp_dir / f"predictions_{split}.parquet"
+
+
 def evaluate_on_subset(split, subset_path):
-    """Ξαναβαθμολογεί κάθε results/<exp>/predictions_<split>.parquet μόνο στα queries του υποσυνόλου.
+    """Ξαναβαθμολογεί τα predictions κάθε results/<exp>/ μόνο στα queries του υποσυνόλου.
 
     Γράφει results/<exp>/metrics_<split>_<tag>.json (tag = όνομα αρχείου υποσυνόλου, π.χ. test_q500 → q500).
     """
@@ -41,7 +49,10 @@ def evaluate_on_subset(split, subset_path):
     qids = set(sub["query_ids"])
     gold = load_split(split)
     gold = gold[gold["query_id"].isin(qids)]
-    for path in sorted((ROOT / "results").glob(f"*/predictions_{split}.parquet")):
+    exp_dirs = sorted({p.parent for p in (ROOT / "results").glob(f"*/predictions_{split}.parquet")}
+                      | {p.parent for p in (ROOT / "results").glob(f"*/predictions_{split}_{tag}.parquet")})
+    for exp_dir in exp_dirs:
+        path = predictions_path(exp_dir, split, tag)
         preds = pd.read_parquet(path)
         preds = preds[preds["query_id"].isin(qids)]
         if preds["query_id"].nunique() != len(qids):

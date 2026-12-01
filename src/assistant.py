@@ -56,6 +56,15 @@ Strict rules:
 - Products marked [Exact] match the request. Only for products marked [Substitute], say briefly what differs from the request.
 Format: for each product one numbered line with a short product name in bold, then one sentence citing a concrete detail from its information.
 If there are requirements under "Cannot verify", add one final sentence saying the catalogue has no such information."""
+# Η πρώτη εκδοχή (commit c122bdc), χωρίς αυστηρούς κανόνες grounding· κρατιέται μόνο για τη σύγκριση
+# στην αξιολόγηση faithfulness (src/faithfulness.py --variants basic strict).
+EXPLAIN_SYSTEM_BASIC = """You are a helpful shopping assistant. Reply in the same language as the user's last message.
+Use ONLY the product information provided; never invent prices, ratings, availability or features.
+For each product write one numbered line: a short product name in bold, then one sentence on why it fits the request, citing a concrete detail from its information.
+If a product is marked Substitute, say briefly what differs from the request.
+If there are requirements under "Cannot verify", say in one sentence at the end that the catalogue has no such information.
+Be concise."""
+EXPLAIN_PROMPTS = {"strict": EXPLAIN_SYSTEM, "basic": EXPLAIN_SYSTEM_BASIC}
 GREEK = re.compile(r"[\u0370-\u03FF\u1F00-\u1FFF]")
 
 
@@ -111,6 +120,19 @@ class QwenBackend:
                                      temperature=None, top_p=None, top_k=None,
                                      pad_token_id=self.tok.eos_token_id)
         return self.tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+
+
+def product_blocks(products):
+    """Τα στοιχεία κάθε προϊόντος όπως τα βλέπει το LLM της εξήγησης (και ο judge της faithfulness)."""
+    blocks = []
+    for i, r in enumerate(products.itertuples(), 1):
+        info = [f"{i}. [{LABEL_NAMES[r.label]}] Title: {clip(r.product_title, 200)}"]
+        for name, val, n in [("Brand", r.product_brand, 60), ("Color", r.product_color, 60),
+                             ("Details", r.product_bullet_point, 400)]:
+            if clip(val, n):
+                info.append(f"   {name}: {clip(val, n)}")
+        blocks.append("\n".join(info))
+    return blocks
 
 
 @dataclass
@@ -176,22 +198,22 @@ class Assistant:
         out["score"] = proba @ GAIN
         return out.sort_values("score", ascending=False).reset_index(drop=True)
 
+    @staticmethod
+    def select(ranked, top_k):
+        """Τα top_k προς εμφάνιση: προτιμώνται E/S· ένα προϊόν ανά τίτλο (ο κατάλογος έχει διπλά ASIN)."""
+        ranked = ranked[~ranked["product_title"].fillna("").str.lower().str.strip().duplicated()]
+        good = ranked[ranked["label"].isin(["E", "S"])]
+        return (good if len(good) else ranked).head(top_k).reset_index(drop=True), bool(len(good))
+
     # 4. εξήγηση
-    def explain(self, message, query, products, unsupported):
-        blocks = []
-        for i, r in enumerate(products.itertuples(), 1):
-            info = [f"{i}. [{LABEL_NAMES[r.label]}] Title: {clip(r.product_title, 200)}"]
-            for name, val, n in [("Brand", r.product_brand, 60), ("Color", r.product_color, 60),
-                                 ("Details", r.product_bullet_point, 400)]:
-                if clip(val, n):
-                    info.append(f"   {name}: {clip(val, n)}")
-            blocks.append("\n".join(info))
+    def explain(self, message, query, products, unsupported, variant="strict"):
+        blocks = product_blocks(products)
         lang = ("Write the whole answer in Greek (product names may stay in English)." if GREEK.search(message)
                 else "Write the answer in the language of the user's last message.")
         user = (f"User's last message: {message}\nSearch request: {query}\n"
                 f"Cannot verify: {unsupported or '(nothing)'}\n\nProducts (best first):\n" + "\n".join(blocks)
                 + f"\n\n{lang}")
-        return self.llm.generate([{"role": "system", "content": EXPLAIN_SYSTEM},
+        return self.llm.generate([{"role": "system", "content": EXPLAIN_PROMPTS[variant]},
                                   {"role": "user", "content": user}], self.cfg["max_new_tokens"]["explain"])
 
     def respond(self, message, history, state, n_candidates=None, top_k=None):
@@ -220,15 +242,12 @@ class Assistant:
         t0 = time.time()
         ranked = self.rank(u["query"], cands)
         t["rank"] = time.time() - t0
-        # ο κατάλογος έχει ίδια προϊόντα με διαφορετικό ASIN· κρατάμε ένα ανά τίτλο
-        ranked = ranked[~ranked["product_title"].fillna("").str.lower().str.strip().duplicated()]
-        good = ranked[ranked["label"].isin(["E", "S"])]
-        products = (good if len(good) else ranked).head(top_k).reset_index(drop=True)
+        products, has_good = self.select(ranked, top_k)
 
         t0 = time.time()
         reply = self.explain(message, u["query"], products, u["unsupported"])
         t["explain"] = time.time() - t0
-        if not len(good):
+        if not has_good:
             reply = self.cfg["messages"]["no_good_match"] + "\n\n" + reply
         turn = Turn(reply=reply, action="search", understanding=u, products=products,
                     n_candidates=len(cands), seconds=t)

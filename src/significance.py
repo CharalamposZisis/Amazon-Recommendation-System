@@ -25,8 +25,9 @@ from src.subsets import load_subset
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def per_query(exp, split, gold, qids, metric, seed):
-    preds = pd.read_parquet(ROOT / "results" / exp / f"predictions_{split}.parquet")
+def per_query(exp, split, gold, qids, metric, seed, tag=None):
+    from src.report import predictions_path
+    preds = pd.read_parquet(predictions_path(ROOT / "results" / exp, split, tag))
     if qids is not None:
         preds = preds[preds["query_id"].isin(qids)]
     df = attach_labels(preds, gold)
@@ -90,20 +91,21 @@ def main():
     args = parser.parse_args()
 
     gold = load_split(args.split)
-    qids, key = None, args.split
+    qids, key, tag = None, args.split, None
     if args.subset:
         sub = load_subset(args.subset)
         assert sub["split"] == args.split, (sub["split"], args.split)
         qids = set(sub["query_ids"])
         gold = gold[gold["query_id"].isin(qids)]
-        key += "_" + Path(args.subset).stem.split("_")[-1]
+        tag = Path(args.subset).stem.split("_")[-1]
+        key += "_" + tag
 
     cache, rows = {}, []
     for pair in args.pairs:
         a, b = pair.split(":")
         for e in (a, b):
             if e not in cache:
-                cache[e] = per_query(e, args.split, gold, qids, args.metric, seed=42)
+                cache[e] = per_query(e, args.split, gold, qids, args.metric, seed=42, tag=tag)
         boot = paired_bootstrap_f1 if args.metric == "macro_f1" else paired_bootstrap
         res = boot(cache[a], cache[b], args.n_boot, args.seed)
         rows.append({"A": a, "B": b, "metric": args.metric, **res})

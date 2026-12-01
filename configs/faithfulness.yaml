@@ -1,0 +1,23 @@
+# Αξιολόγηση faithfulness των εξηγήσεων του βοηθού (src/faithfulness.py). GPU/Colab (T4) για generate/judge.
+name: faithfulness
+assistant_config: configs/assistant.yaml   # ίδιος βοηθός με το app (QLoRA κατάταξη, offsets C −0.5)
+data_dir: data/processed/esci_small_us
+queries_subset: configs/subsets/test_q500.json
+n_queries: 40                 # τυχαία queries του test_q500 (αγγλικά, όπως τα έγραψαν χρήστες του Amazon)
+seed: 42
+greek_messages:               # χειρόγραφα ελληνικά αιτήματα (έλεγχος γλώσσας και κατανόησης)
+  - "Θέλω ασύρματα ακουστικά για τρέξιμο"
+  - "θήκη για iphone 13 χωρίς μαγνήτη"
+  - "φορτιστής usb-c για laptop 65W"
+  - "παιδικό σακίδιο για το σχολείο"
+  - "ποτήρια κρασιού από κρύσταλλο"
+  - "επαναφορτιζόμενες μπαταρίες AA"
+  - "στρώμα γιόγκα που δεν γλιστράει"
+  - "καλώδιο hdmi 2 μέτρα"
+  - "θερμός για καφέ από ανοξείδωτο ατσάλι"
+  - "ασύρματο ποντίκι για αριστερόχειρες"
+variants: [basic, strict]     # basic = 1η εκδοχή του prompt εξήγησης, strict = με κανόνες grounding
+judge_model: Qwen/Qwen2.5-7B-Instruct   # ίδιο base μοντέλο (χωρίς adapter)· βλ. περιορισμό στο docstring
+judge_batch_size: 8
+judge_max_new_tokens: 300
+out_dir: results/faithfulness

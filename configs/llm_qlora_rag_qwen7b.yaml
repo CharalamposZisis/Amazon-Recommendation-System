@@ -1,0 +1,27 @@
+# QLoRA + RAG (src/qlora.py): ίδιο με το llm_qlora_qwen7b, αλλά το prompt έχει και 4 retrieved λυμένα
+# παραδείγματα από το train (όπως το llm_rag_qwen7b), στην εκπαίδευση και στην αξιολόγηση. GPU/Colab (T4).
+# Στην εκπαίδευση εξαιρείται το ίδιο το query από τα παραδείγματα (αλλιώς θα έδιναν την απάντηση).
+name: llm_qlora_rag_qwen7b
+model: Qwen/Qwen2.5-7B-Instruct
+load_in_4bit: true
+data_dir: data/processed/esci_small_us
+val_subset: configs/subsets/val_q150.json    # μόνο για calibration
+test_subset: configs/subsets/test_q500.json
+seed: 42
+k_examples: 4
+example_pool_queries: 3       # όπως στο llm_rag_qwen7b
+max_chars: {title: 200, bullets: 500, description: 300}
+# εκπαίδευση
+train_pairs: 2000            # δείγμα ζευγών από το train (όριο χρόνου στο δωρεάν Colab)
+class_sampling_power: 0.5    # βάρος ∝ 1/sqrt(συχνότητα κλάσης): περισσότερα C/I στο δείγμα
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lr: 2.0e-4
+batch_size: 2                # μεγαλύτερα prompts (παραδείγματα) → μικρότερο batch
+grad_accum: 8                # effective batch 16, όπως στο llm_qlora_qwen7b
+warmup_ratio: 0.1
+# αξιολόγηση
+batch_size_eval: 8

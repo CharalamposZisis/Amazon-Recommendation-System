@@ -1,0 +1,74 @@
+{
+  "experiment": "bm25_title",
+  "subset": "configs/subsets/test_electronics.json",
+  "n_rows": 4687,
+  "n_queries": 279,
+  "ranking": {
+    "ndcg@1": 0.6169,
+    "recall@1": 0.1205,
+    "ndcg@5": 0.614,
+    "recall@5": 0.4645,
+    "ndcg@10": 0.6867,
+    "recall@10": 0.7237,
+    "mrr": 0.7303,
+    "n_queries_ndcg": 279,
+    "n_queries_with_E": 279
+  },
+  "ranking_by_source": {
+    "behavioral": {
+      "ndcg@1": 1.0,
+      "recall@1": 0.125,
+      "ndcg@5": 0.631,
+      "recall@5": 0.3125,
+      "ndcg@10": 0.7252,
+      "recall@10": 0.6875,
+      "mrr": 1.0,
+      "n_queries_ndcg": 2,
+      "n_queries_with_E": 2
+    },
+    "negations": {
+      "ndcg@1": 0.4947,
+      "recall@1": 0.0929,
+      "ndcg@5": 0.4529,
+      "recall@5": 0.3091,
+      "ndcg@10": 0.5276,
+      "recall@10": 0.5485,
+      "mrr": 0.619,
+      "n_queries_ndcg": 19,
+      "n_queries_with_E": 19
+    },
+    "nlqec": {
+      "ndcg@1": 0.2775,
+      "recall@1": 0.0347,
+      "ndcg@5": 0.4343,
+      "recall@5": 0.3273,
+      "ndcg@10": 0.478,
+      "recall@10": 0.546,
+      "mrr": 0.4509,
+      "n_queries_ndcg": 8,
+      "n_queries_with_E": 8
+    },
+    "other": {
+      "ndcg@1": 0.6221,
+      "recall@1": 0.1225,
+      "ndcg@5": 0.6294,
+      "recall@5": 0.478,
+      "ndcg@10": 0.7028,
+      "recall@10": 0.7422,
+      "mrr": 0.7374,
+      "n_queries_ndcg": 235,
+      "n_queries_with_E": 235
+    },
+    "parse_pattern": {
+      "ndcg@1": 0.82,
+      "recall@1": 0.1685,
+      "ndcg@5": 0.6705,
+      "recall@5": 0.5441,
+      "ndcg@10": 0.7418,
+      "recall@10": 0.7555,
+      "mrr": 0.8722,
+      "n_queries_ndcg": 15,
+      "n_queries_with_E": 15
+    }
+  }
+}

@@ -1,0 +1,31 @@
+query_id,ndcg10_diff,ndcg10_llm_qlora_qwen7b_calibrated,ndcg10_cross_encoder_minilm,query,source,n_candidates
+65197,0.7126,0.9902,0.2776,makita impact drill,other,16
+9194,0.6438,1.0,0.3562,animal print zip binder,other,16
+48660,0.6229,0.9877,0.3647,halloween window boards,other,16
+102252,0.5896,0.6814,0.0918,the north is not enough t,negations,40
+69159,0.5,0.5,0.0,milt jackson ‎bebop lp,other,16
+17116,0.4986,0.7971,0.2985,blick sun,other,16
+100745,0.489,1.0,0.511,target tights,other,16
+11691,0.4838,0.7904,0.3066,baba vanga prophecies,other,16
+83231,0.476,0.9945,0.5185,pretty unicorn princess met mermaid make up for halloween,other,16
+22554,0.4682,0.7046,0.2364,canvas tote bag kids,other,16
+91720,0.443,1.0,0.557,sennheiser pxc550,other,16
+44337,0.4113,0.878,0.4667,garage door brace,other,16
+74765,0.4088,0.6131,0.2044,nursing medication cards pocket,other,16
+50549,0.4075,1.0,0.5925,high visibility shirts with american flag,other,16
+47133,0.3769,0.8982,0.5212,grass skirts bulk,other,16
+17924,-0.5623,0.4377,1.0,body pillow flannel cover,other,15
+90135,-0.4871,0.2284,0.7155,samsung galaxy s7 screen,other,16
+112127,-0.4728,0.5009,0.9737,wireless bluetooth am fm earbud,other,16
+23755,-0.4509,0.5491,1.0,cat bell for collar,other,16
+6331,-0.4361,0.5164,0.9525,acetone breathalyzer,other,16
+66525,-0.4234,0.5338,0.9572,maxboost screen protector iphone x,other,16
+88861,-0.3783,0.6217,1.0,royal blue necklace,other,16
+90516,-0.3392,0.4942,0.8335,santa hat toddler,other,16
+53963,-0.3382,0.4706,0.8088,ipc360 camera,other,16
+61449,-0.3273,0.3773,0.7046,lemon lime caffiene drink mix,other,16
+88151,-0.3268,0.2025,0.5293,rode sc6-l mobile interview kit,other,16
+69470,-0.3262,0.6369,0.9631,mini number cards for paparazzi,other,16
+88010,-0.3247,0.4644,0.789,robot save,other,15
+110253,-0.3146,0.5051,0.8198,waxing pre and post products,other,16
+100360,-0.3061,0.4525,0.7586,tactical sunglasses for men military polarized,parse_pattern,40

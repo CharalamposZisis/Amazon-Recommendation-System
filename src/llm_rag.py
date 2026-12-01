@@ -65,6 +65,7 @@ class ExampleRetriever:
         self.pool_queries = pool_queries
         uq = self.train.drop_duplicates("query_id")[["query_id", "query"]]
         self.q_ids = uq["query_id"].values
+        self.q_texts = uq["query"].str.lower().str.strip().values
         self.bm25 = BM25().fit(uq["query"].values)
         self.q_doc_T = self.bm25.doc_matrix.T.tocsr()
         self.by_query = self.train.groupby("query_id").indices
@@ -75,12 +76,19 @@ class ExampleRetriever:
         self.title_vec = TfidfVectorizer(token_pattern=TOKEN_PATTERN, sublinear_tf=True, min_df=2)
         self.train_titles = self.title_vec.fit_transform(titles).tocsr()  # μία φορά για όλο το train
 
-    def examples_for(self, df, k):
-        """dict: index γραμμής του df → λίστα από k (query, product_title, esci_label) του train."""
+    def examples_for(self, df, k, exclude_same_query=False):
+        """dict: index γραμμής του df → λίστα από k (query, product_title, esci_label) του train.
+
+        exclude_same_query: για prompts εκπαίδευσης (QLoRA + RAG), όπου το df είναι το ίδιο το train·
+        αλλιώς το «παρόμοιο» query θα ήταν το ίδιο και τα παραδείγματα θα έδιναν την απάντηση.
+        """
         out = {}
         for query, group in df.groupby("query"):
             sims = (self.bm25.query_matrix([query]) @ self.q_doc_T).toarray().ravel()
-            top_q = self.q_ids[np.argsort(-sims)[:self.pool_queries]]
+            order = np.argsort(-sims)
+            if exclude_same_query:
+                order = order[self.q_texts[order] != query.lower().strip()]
+            top_q = self.q_ids[order[:self.pool_queries]]
             pool = np.concatenate([self.by_query[q] for q in top_q])
             C = self.title_vec.transform(group["product_title"].fillna(""))
             S = (C @ self.train_titles[pool].T).toarray()
@@ -189,9 +197,21 @@ def score_eval_sets(model, tok, eval_sets, cfg, out_dir, retriever=None):
             (out_dir / "prompt_examples.txt").write_text("\n\n=====\n\n".join(prompts[:3]), encoding="utf-8")
         n_tok = [len(tok(p).input_ids) for p in prompts[:200]]
         print(f"{split}: {len(df)} ζεύγη, {df['query_id'].nunique()} queries, ~{np.mean(n_tok):.0f} tokens/prompt")
+        t1 = time.time()
         logps[split] = label_probs(model, tok, prompts, cfg)
+        sec = time.time() - t1
         print(f"{split}: {time.time() - t0:.0f}s")
+        timing = {"pairs": len(df), "queries": int(df["query_id"].nunique()), "seconds": round(sec, 1),
+                  "pairs_per_second": round(len(df) / sec, 2), "mean_prompt_tokens": round(float(np.mean(n_tok))),
+                  "batch_size": cfg["batch_size"], "gpu": _gpu_name()}
+        tag = cfg[f"{split}_subset"].split("_")[-1].removesuffix(".json")
+        (out_dir / f"timing_{split}_{tag}.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")
     return logps
+
+
+def _gpu_name():
+    import torch
+    return torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
 
 
 def write_results(cfg, name, eval_sets, tags, logps, extra=None):

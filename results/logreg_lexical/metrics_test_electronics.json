@@ -1,0 +1,118 @@
+{
+  "experiment": "logreg_lexical",
+  "subset": "configs/subsets/test_electronics.json",
+  "n_rows": 4687,
+  "n_queries": 279,
+  "ranking": {
+    "ndcg@1": 0.5809,
+    "recall@1": 0.1203,
+    "ndcg@5": 0.5947,
+    "recall@5": 0.4391,
+    "ndcg@10": 0.6807,
+    "recall@10": 0.7276,
+    "mrr": 0.7029,
+    "n_queries_ndcg": 279,
+    "n_queries_with_E": 279
+  },
+  "ranking_by_source": {
+    "behavioral": {
+      "ndcg@1": 1.0,
+      "recall@1": 0.125,
+      "ndcg@5": 0.6826,
+      "recall@5": 0.375,
+      "ndcg@10": 0.7589,
+      "recall@10": 0.75,
+      "mrr": 1.0,
+      "n_queries_ndcg": 2,
+      "n_queries_with_E": 2
+    },
+    "negations": {
+      "ndcg@1": 0.5426,
+      "recall@1": 0.0929,
+      "ndcg@5": 0.4725,
+      "recall@5": 0.3036,
+      "ndcg@10": 0.5337,
+      "recall@10": 0.5779,
+      "mrr": 0.6787,
+      "n_queries_ndcg": 19,
+      "n_queries_with_E": 19
+    },
+    "nlqec": {
+      "ndcg@1": 0.775,
+      "recall@1": 0.2274,
+      "ndcg@5": 0.7255,
+      "recall@5": 0.5373,
+      "ndcg@10": 0.8209,
+      "recall@10": 0.9002,
+      "mrr": 0.8304,
+      "n_queries_ndcg": 8,
+      "n_queries_with_E": 8
+    },
+    "other": {
+      "ndcg@1": 0.5632,
+      "recall@1": 0.1165,
+      "ndcg@5": 0.5989,
+      "recall@5": 0.4468,
+      "ndcg@10": 0.6854,
+      "recall@10": 0.7328,
+      "mrr": 0.6888,
+      "n_queries_ndcg": 235,
+      "n_queries_with_E": 235
+    },
+    "parse_pattern": {
+      "ndcg@1": 0.7473,
+      "recall@1": 0.1558,
+      "ndcg@5": 0.6023,
+      "recall@5": 0.4457,
+      "ndcg@10": 0.7083,
+      "recall@10": 0.7403,
+      "mrr": 0.8467,
+      "n_queries_ndcg": 15,
+      "n_queries_with_E": 15
+    }
+  },
+  "classification": {
+    "accuracy": 0.4707,
+    "macro_f1": 0.3617,
+    "f1_per_class": {
+      "E": 0.5212,
+      "S": 0.4959,
+      "C": 0.1564,
+      "I": 0.2733
+    },
+    "confusion_matrix": {
+      "labels": [
+        "E",
+        "S",
+        "C",
+        "I"
+      ],
+      "matrix": [
+        [
+          1111,
+          546,
+          34,
+          64
+        ],
+        [
+          982,
+          945,
+          16,
+          81
+        ],
+        [
+          202,
+          100,
+          37,
+          22
+        ],
+        [
+          213,
+          196,
+          25,
+          113
+        ]
+      ]
+    }
+  }
+}
