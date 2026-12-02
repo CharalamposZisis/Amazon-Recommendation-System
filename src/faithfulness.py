@@ -307,6 +307,10 @@ def summary(cfg, agreement=None, n_manual=50):
                                         "cohen_kappa": round(cohen_kappa(h, j), 4),
                                         "human_faithful_rate": round(float(h.mean()), 4),
                                         "judge_faithful_rate": round(float(j.mean()), 4)}
+        if "claude_faithful" in m:  # προτάσεις LLM-βοηθού κατά τον ανθρώπινο έλεγχο (υποβοηθούμενη επισημείωση)
+            c = m["claude_faithful"].astype(int).to_numpy()
+            res["judge_human_agreement"]["human_vs_assistant_suggestion"] = {
+                "accuracy": round(float((h == c).mean()), 4), "cohen_kappa": round(cohen_kappa(h, c), 4)}
     (d / "summary.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=2, ensure_ascii=False))
 

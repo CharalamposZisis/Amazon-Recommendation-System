@@ -54,5 +54,16 @@
     "rank": 10.7,
     "explain_basic": 16.41,
     "explain_strict": 21.42
+  },
+  "judge_human_agreement": {
+    "n": 50,
+    "accuracy": 0.7,
+    "cohen_kappa": 0.4,
+    "human_faithful_rate": 0.76,
+    "judge_faithful_rate": 0.5,
+    "human_vs_assistant_suggestion": {
+      "accuracy": 1.0,
+      "cohen_kappa": 1.0
+    }
   }
 }
