@@ -182,6 +182,11 @@ done
 - **Kaggle 04** (`notebooks/kaggle_04_assistant.ipynb`): ο βοηθός ως εφαρμογή chat (Streamlit + δημόσιο link cloudflared) για
   στιγμιότυπα/demo. Εδώ **όχι** Commit: Run All μέσα στο ανοιχτό notebook. Εφεδρικό κελί που δείχνει τις ίδιες συνομιλίες σε
   μορφή chat μέσα στο notebook, αν το link δεν ανοίγει.
+- **Demo βίντεο και στιγμιότυπα, αυτόματα** (`notebooks/kaggle_07_demo_video.ipynb`, Commit): ένας headless browser
+  (Playwright) ανοίγει την εφαρμογή, γράφει μόνος του τα μηνύματα και καταγράφει βίντεο + στιγμιότυπα
+  (`app/record_demo.py` → `demo.webm`, `timeline.json`, `screens/`). Τοπικά, `python app/edit_demo.py --src demo.webm
+  --timeline timeline.json --out docs/demo` κόβει τις αναμονές του μοντέλου (κρατά την αρχή του spinner) και βγάζει
+  `docs/demo.mp4` + `docs/demo.gif` + `docs/demo_cuts.json` με την πραγματική διάρκεια κάθε αναμονής (θέλει ffmpeg).
 - **Σύγκριση με τη βιβλιογραφία** (`src/published.py` → `results/published_comparison.csv`): πλήρες nDCG (σε όλη τη λίστα, όπως
   το Task 1 του KDD Cup 2022) και micro-F1 (= accuracy) για τα δικά μας μοντέλα, δίπλα στους αριθμούς των Reddy et al. 2022,
   Zhang et al. 2022 και Palen-Michel et al. 2024, με σημείωση συγκρισιμότητας ανά γραμμή. Ο δικός μας cross-encoder
