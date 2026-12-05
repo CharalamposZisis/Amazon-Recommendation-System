@@ -179,6 +179,13 @@ done
 - **Kaggle** (εναλλακτική όταν το Colab δεν δίνει GPU· 30 ώρες GPU/εβδομάδα): `notebooks/kaggle_05_case_study_faithfulness.ipynb`,
   `notebooks/kaggle_06_ablations.ipynb`. Accelerator GPU T4 x2 (χρησιμοποιείται μία), Internet On, ο adapter ως Kaggle Dataset (Input),
   εκτέλεση με Save & Run All (Commit) και αποτελέσματα στο Output.
+- **Kaggle 04** (`notebooks/kaggle_04_assistant.ipynb`): ο βοηθός ως εφαρμογή chat (Streamlit + δημόσιο link cloudflared) για
+  στιγμιότυπα/demo. Εδώ **όχι** Commit: Run All μέσα στο ανοιχτό notebook. Εφεδρικό κελί που δείχνει τις ίδιες συνομιλίες σε
+  μορφή chat μέσα στο notebook, αν το link δεν ανοίγει.
+- **Σύγκριση με τη βιβλιογραφία** (`src/published.py` → `results/published_comparison.csv`): πλήρες nDCG (σε όλη τη λίστα, όπως
+  το Task 1 του KDD Cup 2022) και micro-F1 (= accuracy) για τα δικά μας μοντέλα, δίπλα στους αριθμούς των Reddy et al. 2022,
+  Zhang et al. 2022 και Palen-Michel et al. 2024, με σημείωση συγκρισιμότητας ανά γραμμή. Ο δικός μας cross-encoder
+  (ίδιο αρχικό μοντέλο με το baseline του paper) δίνει πλήρες nDCG 0.866 στο test US· το paper 0.857 στο public test US.
 
 Αποτελέσματα Kaggle 05 (2026-12-01, Tesla T4):
 - **Electronics** (279 test queries, 4.687 ζεύγη, `results/summary_test_electronics.csv`): QLoRA cal nDCG@10 0.7750 /
@@ -229,7 +236,7 @@ done
 
 ```
 app/        chat interface (Streamlit)
-src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, llm_subset.py, assistant.py, faithfulness.py, subsets.py, report.py, significance.py, figures.py, error_analysis.py, cost.py)
+src/        κώδικας (data.py, eda.py, meta.py, category_subset.py, evaluate.py, baselines.py, classifiers.py, dense.py, cross_encoder.py, llm_rag.py, qlora.py, llm_subset.py, assistant.py, faithfulness.py, subsets.py, report.py, significance.py, figures.py, error_analysis.py, cost.py, published.py)
 configs/    ένα yaml ανά πείραμα
 notebooks/  EDA και παρουσίαση αποτελεσμάτων
 results/    metrics και γραφήματα

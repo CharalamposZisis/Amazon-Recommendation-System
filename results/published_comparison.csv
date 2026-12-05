@@ -1,0 +1,35 @@
+work,model,task,metric,value,setting,source,comparable_note
+Η παρούσα εργασία,bm25_text,T1 ranking,nDCG (full list),0.8241,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,bm25_text,T1 ranking,nDCG@10,0.7007,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,dense_bge,T1 ranking,nDCG (full list),0.8472,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,dense_bge,T1 ranking,nDCG@10,0.7396,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T1 ranking,nDCG (full list),0.8659,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T1 ranking,nDCG@10,0.7724,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T2 E/S/C/I,micro-F1 (=accuracy),0.5827,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T2 E/S/C/I,macro-F1,0.5279,"small version, όλο το test US (8.956 queries)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T1 ranking,nDCG (full list),0.8554,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T1 ranking,nDCG@10,0.7552,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T2 E/S/C/I,micro-F1 (=accuracy),0.5767,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,cross_encoder_minilm,T2 E/S/C/I,macro-F1,0.5235,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_zeroshot_qwen7b_calibrated,T1 ranking,nDCG (full list),0.856,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_zeroshot_qwen7b_calibrated,T1 ranking,nDCG@10,0.7636,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_zeroshot_qwen7b_calibrated,T2 E/S/C/I,micro-F1 (=accuracy),0.4805,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_zeroshot_qwen7b_calibrated,T2 E/S/C/I,macro-F1,0.3948,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_rag_qwen7b_calibrated,T1 ranking,nDCG (full list),0.8437,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_rag_qwen7b_calibrated,T1 ranking,nDCG@10,0.7429,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_rag_qwen7b_calibrated,T2 E/S/C/I,micro-F1 (=accuracy),0.462,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_rag_qwen7b_calibrated,T2 E/S/C/I,macro-F1,0.3973,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_qlora_qwen7b_calibrated,T1 ranking,nDCG (full list),0.8666,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_qlora_qwen7b_calibrated,T1 ranking,nDCG@10,0.7771,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_qlora_qwen7b_calibrated,T2 E/S/C/I,micro-F1 (=accuracy),0.5526,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Η παρούσα εργασία,llm_qlora_qwen7b_calibrated,T2 E/S/C/I,macro-F1,0.527,"small version, test_q500 (500 queries US)",results/ (src/evaluate.py),
+Reddy et al. 2022 (ESCI paper),BM25 (Terrier),T1 ranking,nDCG (full list),0.675,"small version, public test, English (US)",https://arxiv.org/abs/2206.06588 (Table 4),"ίδιο task/locale/gains· άλλο υποσύνολο test· Terrier με προεπιλογές σε ένα κοινό ευρετήριο και για τα 3 locales (το δικό μας BM25 είναι μόνο US, σε τίτλο+brand+χρώμα+bullets+περιγραφή), γι' αυτό η μεγάλη διαφορά"
+Reddy et al. 2022 (ESCI paper),"Cross-encoder ms-marco-MiniLM-L-12-v2, fine-tuned",T1 ranking,nDCG (full list),0.857,"small version, public test, English (US)","https://arxiv.org/abs/2206.06588 (Table 4· το κελί metric είναι κενό, nDCG κατά το task)",ίδιο αρχικό μοντέλο με το δικό μας cross-encoder· άλλο υποσύνολο test και άλλη ρύθμιση εκπαίδευσης
+Zhang et al. 2022 (νικητές KDD Cup Task 1),Ensemble DeBERTa-v3 / InfoXLM / XLM-R,T1 ranking,nDCG (full list),0.9043,"πολυγλωσσικό (US/ES/JP), private leaderboard",https://arxiv.org/abs/2208.02958,"πολυγλωσσικό, ensemble πολλών μεγάλων μοντέλων· όριο του τι πετυχαίνει ο διαγωνισμός"
+Zhang et al. 2022 (νικητές KDD Cup Task 1),DeBERTa-v3-large (single model),T1 ranking,nDCG (full list),0.9015,"πολυγλωσσικό, private leaderboard (εκπαίδευση μόνο σε αγγλικά)",https://arxiv.org/abs/2208.02958,όπως παραπάνω
+Reddy et al. 2022 (ESCI paper),Frozen BERT + MLP,T2 E/S/C/I,micro-F1,0.685,"large version, public test, English (US)",https://arxiv.org/abs/2206.06588 (Table 4),"large version (περισσότερα «εύκολα» queries, περισσότερα E)· micro-F1 = accuracy"
+Reddy et al. 2022 (ESCI repo),baseline Task 2,T2 E/S/C/I,macro-F1,0.23,public test (χωρίς ανάλυση ανά locale),"https://github.com/amazon-science/esci-data (README, Results)",πολυγλωσσικό· δείχνει πόσο δύσκολο είναι το macro-F1 λόγω C
+Palen-Michel et al. 2024,Llama-2-7B LoRA SFT (50k),T2 E/S/C/I,micro-F1,0.628,"δείγμα 1.000 ζευγών του test, locale/έκδοση δεν δηλώνονται",https://arxiv.org/abs/2408.12779 (Table 2),μικρό δείγμα test· θορυβώδες
+Palen-Michel et al. 2024,Llama-2-7B LoRA SFT (50k),T2 E/S/C/I,macro-F1,0.294,όπως παραπάνω,https://arxiv.org/abs/2408.12779 (Table 2),όπως παραπάνω
+Palen-Michel et al. 2024,BERT-base fine-tuned (50k),T2 E/S/C/I,macro-F1,0.368,όπως παραπάνω,https://arxiv.org/abs/2408.12779 (Table 2),όπως παραπάνω
+Palen-Michel et al. 2024,Mixtral 8x22B zero-shot,T2 E/S/C/I,macro-F1,0.199,όπως παραπάνω,https://arxiv.org/abs/2408.12779 (Table 2),όπως παραπάνω· in-context χωρίς εκπαίδευση
