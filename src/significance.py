@@ -87,6 +87,7 @@ def main():
     parser.add_argument("--pairs", nargs="+", required=True, help="A:B, π.χ. llm_zeroshot_qwen7b:llm_rag_qwen7b")
     parser.add_argument("--metric", default="ndcg@10")
     parser.add_argument("--n-boot", type=int, default=10000)
+    parser.add_argument("--name", default=None, help="επίθημα αρχείου εξόδου (για να μη γραφτεί πάνω σε υπάρχοντα πίνακα)")
     parser.add_argument("--seed", type=int, default=0, help="seed του bootstrap")
     args = parser.parse_args()
 
@@ -111,6 +112,8 @@ def main():
         rows.append({"A": a, "B": b, "metric": args.metric, **res})
     df = pd.DataFrame(rows).round(4)
     suffix = "" if args.metric == "ndcg@10" else "_" + args.metric.replace("@", "")
+    if args.name:
+        suffix += "_" + args.name
     df.to_csv(ROOT / "results" / f"significance_{key}{suffix}.csv", index=False)
     print(df.to_string(index=False))
 

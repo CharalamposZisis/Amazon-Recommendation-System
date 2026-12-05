@@ -1,0 +1,27 @@
+[
+  {
+    "step": 0,
+    "loss": 4.9259,
+    "seconds": 17
+  },
+  {
+    "step": 10,
+    "loss": 2.154,
+    "seconds": 205
+  },
+  {
+    "step": 20,
+    "loss": 1.2313,
+    "seconds": 391
+  },
+  {
+    "step": 30,
+    "loss": 1.1846,
+    "seconds": 583
+  },
+  {
+    "step": 31,
+    "loss": 0.9818,
+    "seconds": 588
+  }
+]

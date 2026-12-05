@@ -225,6 +225,7 @@ def fig_learning_curve(tag):
                 ax.axhline(v, color=FAMILY[MODELS[e][1]][1], ls=ls, lw=1.5, label=MODELS[e][0])
         ax.set_xscale("log")
         ax.set_xticks(df["n"], [str(n) for n in df["n"]])
+        ax.minorticks_off()
         ax.set_xlabel("ζεύγη εκπαίδευσης (log)")
         ax.set_title(title)
     axes[1].legend(fontsize=7)

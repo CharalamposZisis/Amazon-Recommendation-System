@@ -1,0 +1,9 @@
+{
+  "pairs": 10143,
+  "queries": 500,
+  "seconds": 3572.6,
+  "pairs_per_second": 2.84,
+  "mean_prompt_tokens": 349,
+  "batch_size": 8,
+  "gpu": "Tesla T4"
+}
