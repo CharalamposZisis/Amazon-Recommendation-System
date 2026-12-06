@@ -1,0 +1,50 @@
+[
+  {
+    "t": 6.58,
+    "event": "send",
+    "text": "Θέλω ασύρματα ακουστικά για τρέξιμο"
+  },
+  {
+    "t": 63.03,
+    "event": "answer",
+    "text": "Θέλω ασύρματα ακουστικά για τρέξιμο"
+  },
+  {
+    "t": 74.12,
+    "event": "send",
+    "text": "και να είναι αδιάβροχα"
+  },
+  {
+    "t": 135.29,
+    "event": "answer",
+    "text": "και να είναι αδιάβροχα"
+  },
+  {
+    "t": 144.33,
+    "event": "reset"
+  },
+  {
+    "t": 148.82,
+    "event": "send",
+    "text": "iphone 13 case without magnet"
+  },
+  {
+    "t": 211.77,
+    "event": "answer",
+    "text": "iphone 13 case without magnet"
+  },
+  {
+    "t": 220.84,
+    "event": "reset"
+  },
+  {
+    "t": 224.12,
+    "event": "send",
+    "text": "Ψάχνω δώρο"
+  },
+  {
+    "t": 230.39,
+    "event": "answer",
+    "text": "Ψάχνω δώρο"
+  }
+]

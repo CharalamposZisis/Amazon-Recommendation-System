@@ -5,6 +5,27 @@ Research project comparing fine-tuned LLMs and Retrieval-Augmented Generation fo
 Επιπλέον, συγκεκριμένες κατηγορίες (αρχικά **Electronics**) μελετώνται ως case studies,
 με ξεχωριστή αξιολόγηση στο αντίστοιχο υποσύνολο.
 
+## Demo
+
+![Demo του ψηφιακού βοηθού](docs/demo.gif)
+
+Ο ψηφιακός βοηθός (Qwen 2.5 7B + QLoRA, `app/streamlit_app.py`) σε πραγματική χρήση: ελληνικό αίτημα, συνέχεια της
+συζήτησης («και να είναι αδιάβροχα»), αίτημα με άρνηση και διευκρινιστική ερώτηση.
+[Βίντεο σε καλύτερη ποιότητα (MP4)](docs/demo.mp4).
+
+- Η εγγραφή έγινε **αυτόματα**, χωρίς επιλογή «καλών» απαντήσεων: headless browser σε Kaggle T4
+  (`notebooks/kaggle_07_demo_video.ipynb`, `app/record_demo.py`), ένα μόνο τρέξιμο.
+- **Οι αναμονές έχουν συντομευτεί.** Πραγματικός χρόνος ανά απάντηση στο T4: ~56–63 δευτερόλεπτα (διευκρινιστική
+  ερώτηση ~6s)· οι ακριβείς τιμές στο `docs/demo_cuts.json`. Το βίντεο είναι επίσης επιταχυμένο ×1.25.
+- Ορατές αδυναμίες, όπως καταγράφηκαν: σπασμένα ελληνικά σε μέρος των εξηγήσεων· στο «iphone 13 case without
+  magnet» μία από τις 5 θήκες έχει μαγνήτη (η άρνηση παραμένει το πιο δύσκολο είδος query, βλ. αποτελέσματα)·
+  η διευκρινιστική ερώτηση στο «Ψάχνω δώρο» δόθηκε στα αγγλικά.
+
+| | |
+|---|---|
+| ![](docs/screens/01_headphones.png) | ![](docs/screens/02_waterproof.png) |
+| ![](docs/screens/03_iphone_without_magnet.png) | ![](docs/screens/04_clarification.png) |
+
 ## Setup
 
 ```bash
