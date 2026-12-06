@@ -1,5 +1,7 @@
 A,B,metric,delta,ci_low,ci_high,p_value,n_queries,wins,ties,losses
 llm_qlora_qwen7b_calibrated,llm_qlora_qwen7b_n500_calibrated,ndcg@10,0.0027,-0.0074,0.0125,0.5944,500,219,80,201
 llm_qlora_qwen7b_calibrated,llm_qlora_qwen7b_n1000_calibrated,ndcg@10,0.0104,0.001,0.0197,0.0276,500,213,78,209
+llm_qlora_qwen7b_n4000_calibrated,llm_qlora_qwen7b_calibrated,ndcg@10,0.0138,0.005,0.0225,0.0014,500,237,87,176
+llm_qlora_qwen7b_n4000_calibrated,cross_encoder_minilm,ndcg@10,0.0357,0.0214,0.0496,0.0,500,283,41,176
 llm_qlora_qwen7b_n500_calibrated,llm_zeroshot_qwen7b_calibrated,ndcg@10,0.0108,0.0025,0.0197,0.0116,500,218,97,185
 llm_qlora_qwen7b_n500_calibrated,cross_encoder_minilm,ndcg@10,0.0192,0.0039,0.0344,0.0142,500,250,33,217

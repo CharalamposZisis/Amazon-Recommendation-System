@@ -1,5 +1,7 @@
 A,B,metric,delta,ci_low,ci_high,p_value,n_queries
 llm_qlora_qwen7b_calibrated,llm_qlora_qwen7b_n500_calibrated,macro_f1,0.0802,0.0609,0.1003,0.0,500
 llm_qlora_qwen7b_calibrated,llm_qlora_qwen7b_n1000_calibrated,macro_f1,0.0181,0.0055,0.0308,0.0058,500
+llm_qlora_qwen7b_n4000_calibrated,llm_qlora_qwen7b_calibrated,macro_f1,0.0155,0.0015,0.029,0.0326,500
+llm_qlora_qwen7b_n4000_calibrated,cross_encoder_minilm,macro_f1,0.019,-0.0032,0.0416,0.095,500
 llm_qlora_qwen7b_n500_calibrated,llm_zeroshot_qwen7b_calibrated,macro_f1,0.0519,0.0321,0.0706,0.0,500
 llm_qlora_qwen7b_n500_calibrated,cross_encoder_minilm,macro_f1,-0.0767,-0.0988,-0.054,0.0,500
