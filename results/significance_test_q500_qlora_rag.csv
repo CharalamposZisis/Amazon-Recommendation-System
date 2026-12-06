@@ -1,0 +1,4 @@
+A,B,metric,delta,ci_low,ci_high,p_value,n_queries,wins,ties,losses
+llm_qlora_rag_qwen7b_calibrated,llm_qlora_qwen7b_calibrated,ndcg@10,0.0077,-0.0034,0.0196,0.1792,500,217,68,215
+llm_qlora_rag_qwen7b_calibrated,llm_rag_qwen7b_calibrated,ndcg@10,0.042,0.029,0.055,0.0,500,278,48,174
+llm_qlora_rag_qwen7b_calibrated,cross_encoder_minilm,ndcg@10,0.0296,0.0143,0.045,0.0002,500,276,36,188
