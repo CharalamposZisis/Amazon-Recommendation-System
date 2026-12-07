@@ -172,7 +172,7 @@ class Assistant:
         convo = "\n".join(f"{m['role'].capitalize()}: {m['content']}" for m in recent) or "(none)"
         user = (f"Conversation so far:\n{convo}\n\nPrevious search query: {state.get('query') or '(none)'}\n\n"
                 f"New user message: {message}")
-        if self.reply_language == "en":
+        if self.reply_language == "en" and GREEK.search(message):  # μόνο για ελληνικά: τα αγγλικά μένουν ως είχαν
             user += "\n\nWrite the clarifying question (if any) in English."
         raw = self.llm.generate([{"role": "system", "content": UNDERSTAND_SYSTEM},
                                  {"role": "user", "content": user}], self.cfg["max_new_tokens"]["understand"])
@@ -212,7 +212,7 @@ class Assistant:
     # 4. εξήγηση
     def explain(self, message, query, products, unsupported, variant="strict"):
         blocks = product_blocks(products)
-        if self.reply_language == "en":
+        if GREEK.search(message) and self.reply_language == "en":
             lang = "Write the whole answer in English."
         elif GREEK.search(message):
             lang = "Write the whole answer in Greek (product names may stay in English)."
