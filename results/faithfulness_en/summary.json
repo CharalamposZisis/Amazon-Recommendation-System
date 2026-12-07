@@ -1,0 +1,31 @@
+{
+  "n_requests": 50,
+  "judge_model": "Qwen/Qwen2.5-7B-Instruct",
+  "variants": {
+    "strict": {
+      "responses": 50,
+      "sentences": 235,
+      "claims": 1072,
+      "claim_supported": 0.8853,
+      "claim_unsupported": 0.1138,
+      "claim_contradicted": 0.0009,
+      "claim_unparsed": 0.0,
+      "sentence_faithful": 0.634,
+      "label_mismatch_sentences": 0,
+      "phantom_product_lines": 0,
+      "response_hallucination_rate": 0.88,
+      "covered_all_products": 0.9,
+      "language_ok": {
+        "el": 1.0,
+        "en": 1.0
+      },
+      "explain_seconds_mean": 20.32
+    }
+  },
+  "latency_seconds_mean": {
+    "understand": 3.07,
+    "retrieve": 0.01,
+    "rank": 10.3,
+    "explain_strict": 20.32
+  }
+}

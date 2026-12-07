@@ -1,26 +1,20 @@
 [
   {
-    "from": 9.08,
-    "to": 62.23,
-    "message": "Θέλω ασύρματα ακουστικά για τρέξιμο",
-    "real_wait_seconds": 56.5
+    "from": 9.13,
+    "to": 46.01,
+    "message": "I want wireless earbuds for running",
+    "real_wait_seconds": 40.2
   },
   {
-    "from": 76.62,
-    "to": 134.49,
-    "message": "και να είναι αδιάβροχα",
-    "real_wait_seconds": 61.2
+    "from": 60.86,
+    "to": 104.54,
+    "message": "and they should be waterproof",
+    "real_wait_seconds": 47.0
   },
   {
-    "from": 151.32,
-    "to": 210.97,
+    "from": 121.43,
+    "to": 181.87,
     "message": "iphone 13 case without magnet",
-    "real_wait_seconds": 63.0
-  },
-  {
-    "from": 226.62,
-    "to": 229.59,
-    "message": "Ψάχνω δώρο",
-    "real_wait_seconds": 6.3
+    "real_wait_seconds": 63.7
   }
 ]

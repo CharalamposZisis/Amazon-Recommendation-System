@@ -1,50 +1,50 @@
 [
   {
-    "t": 6.58,
+    "t": 6.63,
     "event": "send",
-    "text": "Θέλω ασύρματα ακουστικά για τρέξιμο"
+    "text": "I want wireless earbuds for running"
   },
   {
-    "t": 63.03,
+    "t": 46.81,
     "event": "answer",
-    "text": "Θέλω ασύρματα ακουστικά για τρέξιμο"
+    "text": "I want wireless earbuds for running"
   },
   {
-    "t": 74.12,
+    "t": 58.36,
     "event": "send",
-    "text": "και να είναι αδιάβροχα"
+    "text": "and they should be waterproof"
   },
   {
-    "t": 135.29,
+    "t": 105.34,
     "event": "answer",
-    "text": "και να είναι αδιάβροχα"
+    "text": "and they should be waterproof"
   },
   {
-    "t": 144.33,
+    "t": 114.43,
     "event": "reset"
   },
   {
-    "t": 148.82,
+    "t": 118.93,
     "event": "send",
     "text": "iphone 13 case without magnet"
   },
   {
-    "t": 211.77,
+    "t": 182.67,
     "event": "answer",
     "text": "iphone 13 case without magnet"
   },
   {
-    "t": 220.84,
+    "t": 191.7,
     "event": "reset"
   },
   {
-    "t": 224.12,
+    "t": 195.77,
     "event": "send",
-    "text": "Ψάχνω δώρο"
+    "text": "I'm looking for a gift"
   },
   {
-    "t": 230.39,
+    "t": 201.07,
     "event": "answer",
-    "text": "Ψάχνω δώρο"
+    "text": "I'm looking for a gift"
   }
 ]
