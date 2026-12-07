@@ -13,7 +13,8 @@ top_k: 5                  # προϊόντα στην απάντηση
 batch_size: 8
 history_turns: 6          # πόσα προηγούμενα μηνύματα βλέπει το βήμα κατανόησης
 max_new_tokens: {understand: 200, explain: 450}
+reply_language: en        # en: πάντα αγγλικά (το Qwen 7B γράφει αναξιόπιστα ελληνικά)· auto: η γλώσσα του χρήστη
 log_path: results/assistant/conversations.jsonl   # για την αξιολόγηση faithfulness· εκτός git
 messages:
-  no_results: "Δεν βρέθηκαν προϊόντα στον κατάλογο για αυτή την αναζήτηση. Δοκίμασε να την περιγράψεις αλλιώς."
-  no_good_match: "Δεν βρήκα προϊόν που να ταιριάζει ακριβώς· αυτά είναι τα πιο κοντινά:"
+  no_results: "No products in the catalogue match this search. Try describing it differently."
+  no_good_match: "I could not find an exact match; these are the closest products:"

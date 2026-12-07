@@ -1,5 +1,6 @@
 # Αξιολόγηση faithfulness των εξηγήσεων του βοηθού (src/faithfulness.py). GPU/Colab (T4) για generate/judge.
 name: faithfulness
+reply_language: auto          # όπως στην 1η αξιολόγηση (2026-12-01)· η αγγλική εκδοχή: configs/faithfulness_en.yaml
 assistant_config: configs/assistant.yaml   # ίδιος βοηθός με το app (QLoRA κατάταξη, offsets C −0.5)
 data_dir: data/processed/esci_small_us
 queries_subset: configs/subsets/test_q500.json

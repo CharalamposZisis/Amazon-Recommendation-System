@@ -1,0 +1,25 @@
+# Faithfulness της εκδοχής της εφαρμογής με απαντήσεις πάντα στα αγγλικά (reply_language: en, 2026-12-07).
+# Ίδια 50 αιτήματα (40 test_q500 + 10 ελληνικά), ίδιος judge, εκδοχή strict. Η 1η αξιολόγηση: configs/faithfulness.yaml.
+name: faithfulness_en
+assistant_config: configs/assistant.yaml
+reply_language: en
+data_dir: data/processed/esci_small_us
+queries_subset: configs/subsets/test_q500.json
+n_queries: 40
+seed: 42
+greek_messages:
+  - "Θέλω ασύρματα ακουστικά για τρέξιμο"
+  - "θήκη για iphone 13 χωρίς μαγνήτη"
+  - "φορτιστής usb-c για laptop 65W"
+  - "παιδικό σακίδιο για το σχολείο"
+  - "ποτήρια κρασιού από κρύσταλλο"
+  - "επαναφορτιζόμενες μπαταρίες AA"
+  - "στρώμα γιόγκα που δεν γλιστράει"
+  - "καλώδιο hdmi 2 μέτρα"
+  - "θερμός για καφέ από ανοξείδωτο ατσάλι"
+  - "ασύρματο ποντίκι για αριστερόχειρες"
+variants: [strict]
+judge_model: Qwen/Qwen2.5-7B-Instruct
+judge_batch_size: 8
+judge_max_new_tokens: 300
+out_dir: results/faithfulness_en

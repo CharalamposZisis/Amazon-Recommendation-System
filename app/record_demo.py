@@ -19,9 +19,9 @@ from playwright.sync_api import sync_playwright
 
 # Κάθε λίστα = μία συζήτηση· ανάμεσα πατιέται «Νέα συζήτηση»
 SCRIPT = [
-    ["Θέλω ασύρματα ακουστικά για τρέξιμο", "και να είναι αδιάβροχα"],
+    ["I want wireless earbuds for running", "and they should be waterproof"],
     ["iphone 13 case without magnet"],
-    ["Ψάχνω δώρο"],
+    ["I'm looking for a gift"],
 ]
 SIZE = {"width": 1280, "height": 800}
 CHAT_INPUT = '[data-testid="stChatInputTextArea"]'
@@ -93,7 +93,7 @@ def main():
         try:
             for i, convo in enumerate(SCRIPT):
                 if i:
-                    page.get_by_role("button", name="Νέα συζήτηση").click()
+                    page.get_by_role("button", name="New conversation").click()
                     log.append({"t": round(time.time() - t0, 2), "event": "reset"})
                     time.sleep(2)
                 for msg in convo:

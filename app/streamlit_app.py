@@ -15,14 +15,14 @@ import streamlit as st  # noqa: E402
 from src.assistant import LABEL_NAMES, load_assistant  # noqa: E402
 
 CONFIG = os.environ.get("ASSISTANT_CONFIG", "configs/assistant.yaml")
-EXAMPLES = ["Θέλω ασύρματα ακουστικά για τρέξιμο που δεν πέφτουν",
+EXAMPLES = ["Wireless earbuds for running that don't fall out",
             "iphone 13 case without magnet",
-            "Ψάχνω δώρο"]
+            "I'm looking for a gift"]
 
-st.set_page_config(page_title="Βοηθός αναζήτησης προϊόντων", page_icon="🛒", layout="centered")
+st.set_page_config(page_title="Product search assistant", page_icon="🛒", layout="centered")
 
 
-@st.cache_resource(show_spinner="Φόρτωση μοντέλου και καταλόγου (3–5 λεπτά την πρώτη φορά)…")
+@st.cache_resource(show_spinner="Loading model and catalogue (3–5 minutes the first time)…")
 def get_assistant():
     return load_assistant(CONFIG)
 
@@ -38,39 +38,39 @@ def show_products(turn, details):
     df = turn.products
     table = {
         "#": range(1, len(df) + 1),
-        "Προϊόν": df["product_title"].str.slice(0, 90),
+        "Product": df["product_title"].str.slice(0, 90),
         "Brand": df["product_brand"].fillna(""),
-        "Ετικέτα": df["label"].map(LABEL_NAMES),
+        "Label": df["label"].map(LABEL_NAMES),
         "P(Exact)": df["p_E"].round(2),
         "Amazon": "https://www.amazon.com/dp/" + df["product_id"],
     }
     st.dataframe(table, hide_index=True, use_container_width=True,
-                 column_config={"Amazon": st.column_config.LinkColumn("Amazon", display_text="άνοιγμα")})
+                 column_config={"Amazon": st.column_config.LinkColumn("Amazon", display_text="open")})
     if details:
         u = turn.understanding
-        with st.expander("Πώς βρέθηκαν"):
+        with st.expander("How they were found"):
             st.markdown(
-                f"- **Αναζήτηση για κατάταξη:** `{u['query']}`\n"
-                f"- **Λέξεις-κλειδιά (BM25):** `{u['keywords']}`\n"
-                f"- **Δεν ελέγχονται από τον κατάλογο:** {u['unsupported'] or '—'}\n"
-                f"- **Υποψήφια από BM25:** {turn.n_candidates} → κατάταξη με το QLoRA μοντέλο\n"
-                f"- **Χρόνος:** " + " · ".join(f"{k} {v:.1f}s" for k, v in turn.seconds.items()))
+                f"- **Query for ranking:** `{u['query']}`\n"
+                f"- **Keywords (BM25):** `{u['keywords']}`\n"
+                f"- **Not checkable from the catalogue:** {u['unsupported'] or '—'}\n"
+                f"- **BM25 candidates:** {turn.n_candidates} → ranked by the QLoRA model\n"
+                f"- **Time:** " + " · ".join(f"{k} {v:.1f}s" for k, v in turn.seconds.items()))
 
 
 if "messages" not in st.session_state:
     reset()
 
 with st.sidebar:
-    st.header("Ρυθμίσεις")
-    n_candidates = st.slider("Υποψήφια από BM25", 10, 60, 30, step=5,
-                             help="Περισσότερα = καλύτερη κάλυψη, πιο αργή απάντηση")
-    top_k = st.slider("Προϊόντα στην απάντηση", 1, 10, 5)
-    details = st.toggle("Εμφάνιση λεπτομερειών", value=True)
-    st.button("Νέα συζήτηση", on_click=reset, use_container_width=True)
-    st.caption("Κατάλογος: Amazon ESCI (small, us). Δεν υπάρχουν τιμές, αξιολογήσεις ή διαθεσιμότητα.")
+    st.header("Settings")
+    n_candidates = st.slider("BM25 candidates", 10, 60, 30, step=5,
+                             help="More = better coverage, slower answer")
+    top_k = st.slider("Products in the answer", 1, 10, 5)
+    details = st.toggle("Show details", value=True)
+    st.button("New conversation", on_click=reset, use_container_width=True)
+    st.caption("Catalogue: Amazon ESCI (small, US). No prices, ratings or availability.")
 
-st.title("🛒 Βοηθός αναζήτησης προϊόντων")
-st.caption("Qwen 2.5 7B + QLoRA · BM25 → κατάταξη E/S/C/I → εξήγηση")
+st.title("🛒 Product search assistant")
+st.caption("Qwen 2.5 7B + QLoRA · BM25 → E/S/C/I ranking → explanation")
 
 assistant = get_assistant()
 
@@ -79,9 +79,9 @@ for m in st.session_state.messages:
         st.markdown(m["content"])
         show_products(m.get("turn"), details)
 
-prompt = st.chat_input("Τι ψάχνεις;")
+prompt = st.chat_input("What are you looking for?")
 if not st.session_state.messages and not prompt:
-    st.markdown("**Παραδείγματα:**")
+    st.markdown("**Examples:**")
     for ex in EXAMPLES:
         if st.button(ex):
             prompt = ex
@@ -92,7 +92,7 @@ if prompt:
     with st.chat_message("user"):
         st.markdown(prompt)
     with st.chat_message("assistant"):
-        with st.spinner("Ψάχνω και ταξινομώ τα προϊόντα…"):
+        with st.spinner("Searching and ranking products…"):
             turn = assistant.respond(prompt, history, st.session_state.state, n_candidates, top_k)
         st.markdown(turn.reply)
         show_products(turn, details)

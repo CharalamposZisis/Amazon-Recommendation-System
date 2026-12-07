@@ -85,6 +85,9 @@ def generate(cfg):
     from src.assistant import load_assistant, product_blocks
 
     assistant = load_assistant(cfg["assistant_config"])
+    # η γλώσσα απάντησης ορίζεται εδώ (όχι από το assistant.yaml), ώστε κάθε αξιολόγηση να αναπαράγεται:
+    # auto = όπως στην 1η αξιολόγηση (ελληνικά σε ελληνικά μηνύματα), en = πάντα αγγλικά (η εφαρμογή από 2026-12-07)
+    assistant.reply_language = cfg.get("reply_language", "auto")
     path = out_dir(cfg) / "generations.jsonl"
     done = set()
     if path.exists():  # συνέχεια αν διακόπηκε το Colab
@@ -217,7 +220,7 @@ def sentence_table(units):
     return pd.DataFrame(rows)
 
 
-def response_table(gens, sent):
+def response_table(gens, sent, reply_language="auto"):
     from src.assistant import GREEK
     rows = []
     for g in gens:
@@ -228,7 +231,8 @@ def response_table(gens, sent):
             rows.append({"id": g["id"], "variant": v, "lang": g["lang"], "n_products": len(g["products"]),
                          "n_lines": len(s), "hallucination": bool((~s["faithful"]).any()) if len(s) else False,
                          "covered_all_products": set(s["i"]) >= set(range(1, len(g["products"]) + 1)),
-                         "language_ok": (greek_share > 0.3) if g["lang"] == "el" else (greek_share < 0.05),
+                         "language_ok": (greek_share > 0.3) if g["lang"] == "el" and reply_language == "auto"
+                         else (greek_share < 0.05),
                          "explain_seconds": g["seconds"].get(f"explain_{v}")})
     return pd.DataFrame(rows)
 
@@ -254,7 +258,7 @@ def summary(cfg, agreement=None, n_manual=50):
     d = out_dir(cfg)
     gens = [json.loads(line) for line in (d / "generations.jsonl").read_text(encoding="utf-8").splitlines()]
     units = [json.loads(line) for line in (d / "judgments.jsonl").read_text(encoding="utf-8").splitlines()]
-    sent, resp = sentence_table(units), response_table(gens, sentence_table(units))
+    sent, resp = sentence_table(units), response_table(gens, sentence_table(units), cfg.get("reply_language", "auto"))
     res = {"n_requests": len(gens), "judge_model": cfg["judge_model"], "variants": {}}
     for v in cfg["variants"]:
         s, r = sent[sent["variant"] == v], resp[resp["variant"] == v]

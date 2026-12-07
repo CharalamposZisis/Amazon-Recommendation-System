@@ -208,6 +208,11 @@ done
   (`app/record_demo.py` → `demo.webm`, `timeline.json`, `screens/`). Τοπικά, `python app/edit_demo.py --src demo.webm
   --timeline timeline.json --out docs/demo` κόβει τις αναμονές του μοντέλου (κρατά την αρχή του spinner) και βγάζει
   `docs/demo.mp4` + `docs/demo.gif` + `docs/demo_cuts.json` με την πραγματική διάρκεια κάθε αναμονής (θέλει ffmpeg).
+- **Γλώσσα απαντήσεων** (2026-12-07): η εφαρμογή απαντά πλέον **πάντα στα αγγλικά** (`reply_language: en` στο
+  `configs/assistant.yaml`· καταλαβαίνει και ελληνικά μηνύματα). Λόγος: στις ελληνικές εξηγήσεις το Qwen 7B μεταφράζει
+  τεχνικούς όρους σε ακατανόητες φράσεις (βλ. παλιό demo). Η 1η αξιολόγηση faithfulness κρατά τη συμπεριφορά της
+  (`reply_language: auto` στο `configs/faithfulness.yaml`, ίδια αποτελέσματα)· η αγγλική εκδοχή αξιολογείται χωριστά με
+  `configs/faithfulness_en.yaml` → `results/faithfulness_en/`. Το UI της εφαρμογής είναι επίσης στα αγγλικά.
 - **Σύγκριση με τη βιβλιογραφία** (`src/published.py` → `results/published_comparison.csv`): πλήρες nDCG (σε όλη τη λίστα, όπως
   το Task 1 του KDD Cup 2022) και micro-F1 (= accuracy) για τα δικά μας μοντέλα, δίπλα στους αριθμούς των Reddy et al. 2022,
   Zhang et al. 2022 και Palen-Michel et al. 2024, με σημείωση συγκρισιμότητας ανά γραμμή. Ο δικός μας cross-encoder

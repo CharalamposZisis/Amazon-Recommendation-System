@@ -163,6 +163,8 @@ class Assistant:
         self.cfg, self.llm, self.catalog = cfg, llm, catalog
         self.offsets = np.array([cfg["offsets"][lab] for lab in LABELS], dtype=float)
         self.log_path = os.environ.get("ASSISTANT_LOG") or cfg.get("log_path")
+        # "en": πάντα αγγλικά (εξήγηση και διευκρινιστική ερώτηση)· "auto": η γλώσσα του χρήστη (ελληνικά → ελληνικά)
+        self.reply_language = cfg.get("reply_language", "auto")
 
     # 1. κατανόηση
     def understand(self, message, history, state):
@@ -170,6 +172,8 @@ class Assistant:
         convo = "\n".join(f"{m['role'].capitalize()}: {m['content']}" for m in recent) or "(none)"
         user = (f"Conversation so far:\n{convo}\n\nPrevious search query: {state.get('query') or '(none)'}\n\n"
                 f"New user message: {message}")
+        if self.reply_language == "en":
+            user += "\n\nWrite the clarifying question (if any) in English."
         raw = self.llm.generate([{"role": "system", "content": UNDERSTAND_SYSTEM},
                                  {"role": "user", "content": user}], self.cfg["max_new_tokens"]["understand"])
         u = parse_json(raw) or {}
@@ -208,8 +212,12 @@ class Assistant:
     # 4. εξήγηση
     def explain(self, message, query, products, unsupported, variant="strict"):
         blocks = product_blocks(products)
-        lang = ("Write the whole answer in Greek (product names may stay in English)." if GREEK.search(message)
-                else "Write the answer in the language of the user's last message.")
+        if self.reply_language == "en":
+            lang = "Write the whole answer in English."
+        elif GREEK.search(message):
+            lang = "Write the whole answer in Greek (product names may stay in English)."
+        else:
+            lang = "Write the answer in the language of the user's last message."
         user = (f"User's last message: {message}\nSearch request: {query}\n"
                 f"Cannot verify: {unsupported or '(nothing)'}\n\nProducts (best first):\n" + "\n".join(blocks)
                 + f"\n\n{lang}")
